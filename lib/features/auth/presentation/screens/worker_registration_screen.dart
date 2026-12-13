@@ -49,7 +49,9 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
       _errorMessage = null;
     });
 
-    final result = await ref.read(authRepositoryProvider).register(
+    final result = await ref
+        .read(authRepositoryProvider)
+        .register(
           email: _emailController.text.trim(),
           password: _passwordController.text,
           username: _usernameController.text.trim(),
@@ -61,10 +63,9 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
     if (!mounted) return;
 
     if (result.success) {
-      await ref.read(tokenStorageProvider).saveTokens(
-            accessToken: result.accessToken!,
-            refreshToken: result.refreshToken!,
-          );
+      await ref
+          .read(tokenStorageProvider)
+          .saveTokens(accessToken: result.accessToken!, refreshToken: result.refreshToken!);
       if (!mounted) return;
       context.go(AppRoutes.workerInvites);
       return;
@@ -81,6 +82,7 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
     return BottomButtonScaffold(
       buttonLabel: _isLoading ? 'Signing up...' : 'Sign up',
       onButtonPressed: _isLoading ? () {} : _submit,
+      backgroundColor: AppColors.surface,
       body: Padding(
         padding: const EdgeInsets.fromLTRB(24, 32, 24, 0),
         child: Column(
@@ -104,6 +106,7 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
                         controller: _firstNameController,
                         validator: (value) => Validators.required(value, 'First name'),
                         maxLength: 25,
+                        tinted: true,
                       ),
                       AppTextField(
                         label: 'Second name',
@@ -111,6 +114,7 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
                         controller: _secondNameController,
                         validator: (value) => Validators.required(value, 'Second name'),
                         maxLength: 25,
+                        tinted: true,
                       ),
                       AppTextField(
                         label: 'Username',
@@ -118,6 +122,7 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
                         controller: _usernameController,
                         validator: (value) => Validators.required(value, 'Username'),
                         maxLength: 25,
+                        tinted: true,
                       ),
                       AppTextField(
                         label: 'E-mail',
@@ -126,6 +131,7 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
                         validator: Validators.email,
                         keyboardType: TextInputType.emailAddress,
                         maxLength: 50,
+                        tinted: true,
                       ),
                       AppTextField(
                         label: 'Phone number',
@@ -134,6 +140,7 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
                         validator: (value) => Validators.required(value, 'Phone number'),
                         keyboardType: TextInputType.phone,
                         maxLength: 15,
+                        tinted: true,
                       ),
                       AppTextField(
                         label: 'Password',
@@ -142,6 +149,7 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
                         validator: Validators.password,
                         obscureText: true,
                         maxLength: 32,
+                        tinted: true,
                       ),
                       AppTextField(
                         label: 'Repeat password',
@@ -150,6 +158,7 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
                         validator: Validators.matches(() => _passwordController.text, 'Password'),
                         obscureText: true,
                         maxLength: 32,
+                        tinted: true,
                       ),
                     ],
                   ),
