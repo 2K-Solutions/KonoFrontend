@@ -5,6 +5,7 @@ import 'package:konofrontend/core/network/api_error.dart';
 import 'package:konofrontend/core/routes.dart';
 import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/bottom_action_bar.dart';
+import 'package:konofrontend/core/widgets/gradient_app_bar.dart';
 import 'package:konofrontend/features/worker/data/order_draft.dart';
 import 'package:konofrontend/features/worker/data/order_repository.dart';
 import 'package:konofrontend/features/worker/data/order_service.dart';
@@ -92,7 +93,10 @@ class _EditOrderScreenState extends ConsumerState<EditOrderScreen> {
           title: const Text('Delete this order?'),
           content: const Text('You removed every item, so the order will be deleted.'),
           actions: [
-            TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Cancel')),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: const Text('Cancel'),
+            ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(true),
               style: TextButton.styleFrom(foregroundColor: AppColors.danger),
@@ -141,50 +145,71 @@ class _EditOrderScreenState extends ConsumerState<EditOrderScreen> {
     final canEdit = _order != null && !_isSaving;
 
     return Scaffold(
-      appBar: AppBar(
+      backgroundColor: AppColors.surface,
+      appBar: GradientAppBar(
         bottom: _isSaving
-            ? const PreferredSize(preferredSize: Size.fromHeight(4), child: LinearProgressIndicator())
+            ? const PreferredSize(
+                preferredSize: Size.fromHeight(4),
+                child: LinearProgressIndicator(),
+              )
             : null,
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+          padding: const EdgeInsets.only(top: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Edit order', style: Theme.of(context).textTheme.headlineSmall),
-                        const SizedBox(height: 4),
-                        Text('Changes are sent when you save.', style: TextStyle(color: AppColors.textMuted)),
-                      ],
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Edit order', style: Theme.of(context).textTheme.headlineSmall),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Changes are sent when you save.',
+                            style: TextStyle(color: AppColors.textMuted),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  if (_order != null) TableBadge(number: _tableNumber),
-                ],
+                    const SizedBox(width: 12),
+                    if (_order != null) TableBadge(number: _tableNumber),
+                  ],
+                ),
               ),
-              const SizedBox(height: 24),
-              Expanded(child: AbsorbPointer(absorbing: _isSaving, child: _buildBody())),
+              const SizedBox(height: 16),
+              Expanded(
+                child: AbsorbPointer(absorbing: _isSaving, child: _buildBody()),
+              ),
             ],
           ),
         ),
       ),
       bottomNavigationBar: BottomActionBar(
+        style: BottomBarStyle.raised,
         actions: [
           BottomAction(icon: Icons.arrow_back, label: 'Back', onTap: () => context.pop()),
           if (canEdit)
             BottomAction(
               icon: Icons.add,
               label: 'Add',
-              onTap: () => context.push(AppRoutes.workerMenuFor(AppRoutes.workerFood, orderId: widget.orderId)),
+              onTap: () => context.push(
+                AppRoutes.workerMenuFor(AppRoutes.workerFood, orderId: widget.orderId),
+              ),
             ),
           if (canEdit)
-            BottomAction(icon: Icons.check_circle_outline, label: 'Save', color: AppColors.success, onTap: _save),
+            BottomAction(
+              icon: Icons.check_circle_outline,
+              label: 'Save',
+              color: AppColors.success,
+              onTap: _save,
+            ),
         ],
       ),
     );
@@ -195,14 +220,34 @@ class _EditOrderScreenState extends ConsumerState<EditOrderScreen> {
 
     final loadError = _loadError;
     if (loadError != null) {
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(loadError, style: const TextStyle(color: AppColors.error), textAlign: TextAlign.center),
-            const SizedBox(height: 12),
-            TextButton.icon(onPressed: _retry,icon: const Icon(Icons.refresh), label: const Text('Try again')),
-          ],
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                loadError,
+                style: const TextStyle(color: AppColors.error),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              TextButton.icon(
+                onPressed: _retry,
+                icon: const Icon(Icons.refresh),
+                label: const Text('Try again'),
+                style: TextButton.styleFrom(
+                  backgroundColor: AppColors.tileActiveShade,
+                  foregroundColor: AppColors.primary,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  textStyle: const TextStyle(fontWeight: FontWeight.w700),
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(14)),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -210,6 +255,7 @@ class _EditOrderScreenState extends ConsumerState<EditOrderScreen> {
     return OrderLineList(
       draftKey: widget.orderId,
       emptyMessage: 'Every item was removed.\nSave to delete the order, or tap + to add items.',
+      padding: const EdgeInsets.fromLTRB(24, 6, 24, 24),
     );
   }
 }
