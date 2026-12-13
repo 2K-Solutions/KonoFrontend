@@ -22,6 +22,8 @@ class AppColors {
   static const fieldFill = Color(0xFFFBEFF4);
   static const fieldBorder = Color(0x8C971746);
   static const fieldHint = Color(0xFF98707F);
+  static const iconMuted = Color(0xFFA59CA0);
+  static const noteText = Color(0xFF7A5966);
   static const headerButton = Color(0x29FFFFFF);
   static const selectedBorder = Color(0x73971746);
 }

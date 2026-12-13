@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:konofrontend/core/routes.dart';
 import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/bottom_action_bar.dart';
+import 'package:konofrontend/core/widgets/gradient_app_bar.dart';
+import 'package:konofrontend/core/widgets/header_icon_button.dart';
 import 'package:konofrontend/features/worker/data/order_draft.dart';
 import 'package:konofrontend/features/worker/presentation/send_order.dart';
 import 'package:konofrontend/features/worker/presentation/widgets/order_line_list.dart';
@@ -65,52 +67,62 @@ class _CurrentOrderScreenState extends ConsumerState<CurrentOrderScreen> {
     final draft = ref.watch(orderDraftProvider(currentOrderKey));
 
     return Scaffold(
-      appBar: AppBar(
+      backgroundColor: AppColors.surface,
+      appBar: GradientAppBar(
         actions: [
-          if (!draft.isEmpty)
-            IconButton(
+          if (!draft.isEmpty) ...[
+            HeaderIconButton(
+              icon: Icons.delete_sweep_outlined,
               onPressed: _isBusy ? null : _discard,
               tooltip: 'Discard order',
-              color: Colors.white,
-              icon: const Icon(Icons.delete_sweep_outlined),
             ),
+            const SizedBox(width: 14),
+          ],
         ],
         bottom: _isBusy
-            ? const PreferredSize(preferredSize: Size.fromHeight(4), child: LinearProgressIndicator())
+            ? const PreferredSize(
+                preferredSize: Size.fromHeight(4),
+                child: LinearProgressIndicator(),
+              )
             : null,
       ),
       body: AbsorbPointer(
         absorbing: _isBusy,
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+            padding: const EdgeInsets.only(top: 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Current order', style: Theme.of(context).textTheme.headlineSmall),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Send drinks to the bar and food to the kitchen.',
-                            style: TextStyle(color: AppColors.textMuted),
-                          ),
-                        ],
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Current order', style: Theme.of(context).textTheme.headlineSmall),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Send drinks to the bar and food to the kitchen.',
+                              style: TextStyle(color: AppColors.textMuted),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    TableBadge(number: draft.table?.number, onTap: _chooseTable),
-                  ],
+                      const SizedBox(width: 12),
+                      TableBadge(number: draft.table?.number, onTap: _chooseTable),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
                 const Expanded(
                   child: OrderLineList(
                     draftKey: currentOrderKey,
                     emptyMessage: 'Nothing left to send.\nTap + to add drinks or food.',
+                    padding: EdgeInsets.fromLTRB(24, 6, 24, 24),
                   ),
                 ),
               ],
@@ -119,9 +131,14 @@ class _CurrentOrderScreenState extends ConsumerState<CurrentOrderScreen> {
         ),
       ),
       bottomNavigationBar: BottomActionBar(
+        style: BottomBarStyle.raised,
         actions: [
           BottomAction(icon: Icons.arrow_back, label: 'Back', onTap: () => context.pop()),
-          BottomAction(icon: Icons.add, label: 'Add', onTap: () => context.go(AppRoutes.workerHome)),
+          BottomAction(
+            icon: Icons.add,
+            label: 'Add',
+            onTap: () => context.go(AppRoutes.workerHome),
+          ),
           if (draft.hasDrinks)
             BottomAction(
               icon: Icons.local_bar_outlined,

@@ -7,11 +7,15 @@ class TileIconButton extends StatelessWidget {
     required this.icon,
     required this.onPressed,
     this.filled = false,
+    this.color,
+    this.tooltip,
   });
 
   final IconData icon;
   final VoidCallback? onPressed;
   final bool filled;
+  final Color? color;
+  final String? tooltip;
 
   static const _radius = BorderRadius.all(Radius.circular(14));
 
@@ -26,10 +30,10 @@ class TileIconButton extends StatelessWidget {
     final iconColor = filled
         ? Colors.white
         : isEnabled
-        ? AppColors.primary
+        ? color ?? AppColors.primary
         : AppColors.iconDisabled;
 
-    return Material(
+    final button = Material(
       type: MaterialType.transparency,
       child: Ink(
         width: 40,
@@ -42,5 +46,8 @@ class TileIconButton extends StatelessWidget {
         ),
       ),
     );
+
+    final message = tooltip;
+    return message == null ? button : Tooltip(message: message, child: button);
   }
 }

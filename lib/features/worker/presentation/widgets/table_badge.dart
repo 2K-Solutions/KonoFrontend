@@ -1,35 +1,61 @@
 import 'package:flutter/material.dart';
 import 'package:konofrontend/core/theme.dart';
 
-// The round table-number badge in the top corner of the order screens.
+// The table-number tile in the top corner of the order screens.
 class TableBadge extends StatelessWidget {
   const TableBadge({super.key, required this.number, this.onTap});
 
   final int? number;
   final VoidCallback? onTap;
 
+  static const _radius = BorderRadius.all(Radius.circular(20));
+
   @override
   Widget build(BuildContext context) {
-    final hasNumber = number != null;
+    final number = this.number;
 
     return Tooltip(
-      message: hasNumber ? 'Table $number' : 'Choose a table',
-      child: Material(
-        color: hasNumber ? AppColors.primary : Colors.white,
-        shape: CircleBorder(side: BorderSide(color: hasNumber ? AppColors.primary : AppColors.border)),
-        child: InkWell(
-          onTap: onTap,
-          customBorder: const CircleBorder(),
-          child: SizedBox(
-            width: 56,
-            height: 56,
-            child: Center(
-              child: hasNumber
-                  ? Text(
-                      '$number',
-                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 18),
+      message: number != null ? 'Table $number' : 'Choose a table',
+      child: DecoratedBox(
+        decoration: number != null
+            ? const BoxDecoration(gradient: AppGradients.action, borderRadius: _radius)
+            : const BoxDecoration(
+                color: Colors.white,
+                borderRadius: _radius,
+                boxShadow: AppShadows.row,
+              ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: _radius,
+            child: SizedBox.square(
+              dimension: 60,
+              child: number != null
+                  ? Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text(
+                          'TABLE',
+                          style: TextStyle(
+                            color: Colors.white70,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1,
+                          ),
+                        ),
+                        Text(
+                          '$number',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 22,
+                            height: 1.1,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
                     )
-                  : const Icon(Icons.table_restaurant_outlined, color: AppColors.primary),
+                  : const Icon(Icons.table_restaurant_outlined, color: AppColors.primary, size: 26),
             ),
           ),
         ),
