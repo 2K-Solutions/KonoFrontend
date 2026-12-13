@@ -1,9 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:konofrontend/core/network/token_storage.dart';
 import 'package:konofrontend/core/routes.dart';
+import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/features/auth/data/auth_repository.dart';
 
 class StartupScreen extends ConsumerStatefulWidget {
@@ -51,6 +53,14 @@ class _StartupScreenState extends ConsumerState<StartupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    return const AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        body: DecoratedBox(
+          decoration: BoxDecoration(gradient: AppGradients.panel),
+          child: Center(child: CircularProgressIndicator(color: Colors.white)),
+        ),
+      ),
+    );
   }
 }

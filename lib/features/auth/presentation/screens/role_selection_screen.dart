@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:konofrontend/core/routes.dart';
-import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/choice_card.dart';
 
 class RoleSelectionScreen extends StatelessWidget {
@@ -9,9 +9,10 @@ class RoleSelectionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        body: Column(
           children: [
             Expanded(
               child: ChoiceCard(
@@ -26,8 +27,7 @@ class RoleSelectionScreen extends StatelessWidget {
                 icon: Icons.restaurant_menu,
                 title: 'I am a worker',
                 subtitle: 'Take orders & serve',
-                backgroundColor: Colors.white,
-                foregroundColor: AppColors.primary,
+                filled: false,
                 onTap: () => context.push(AppRoutes.workerChoice),
               ),
             ),
