@@ -5,7 +5,8 @@ import 'package:konofrontend/core/network/api_error.dart';
 import 'package:konofrontend/core/routes.dart';
 import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/bottom_action_bar.dart';
-import 'package:konofrontend/core/widgets/square_icon_button.dart';
+import 'package:konofrontend/core/widgets/gradient_app_bar.dart';
+import 'package:konofrontend/core/widgets/tile_icon_button.dart';
 import 'package:konofrontend/features/worker/data/order_repository.dart';
 import 'package:konofrontend/features/worker/domain/order.dart';
 
@@ -42,7 +43,10 @@ class _WorkerTablesScreenState extends ConsumerState<WorkerTablesScreen> {
         title: Text('Delete the order for $tableLabel?'),
         content: const Text('The order and all of its items will be removed.'),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: TextButton.styleFrom(foregroundColor: AppColors.danger),
@@ -76,21 +80,34 @@ class _WorkerTablesScreenState extends ConsumerState<WorkerTablesScreen> {
     final orders = ref.watch(myOrdersProvider);
     // Only used for labels, so the list still works if the tables can't be loaded.
     final tableNumbers = <String, int>{
-      for (final table in ref.watch(restaurantTablesProvider).value ?? const []) table.id: table.number,
+      for (final table in ref.watch(restaurantTablesProvider).value ?? const [])
+        table.id: table.number,
     };
 
     return Scaffold(
-      appBar: AppBar(),
+      backgroundColor: AppColors.surface,
+      appBar: const GradientAppBar(),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+          padding: const EdgeInsets.only(top: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Tables', style: Theme.of(context).textTheme.headlineSmall),
-              const SizedBox(height: 4),
-              Text('Your open orders by table.', style: TextStyle(color: AppColors.textMuted)),
-              const SizedBox(height: 24),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Tables', style: Theme.of(context).textTheme.headlineSmall),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Your open orders by table.',
+                      style: TextStyle(color: AppColors.textMuted),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
               Expanded(
                 child: RefreshIndicator(
                   onRefresh: _refresh,
@@ -98,7 +115,10 @@ class _WorkerTablesScreenState extends ConsumerState<WorkerTablesScreen> {
                     data: (data) => _buildList(data, tableNumbers),
                     loading: () => const Center(child: CircularProgressIndicator()),
                     error: (error, _) => _ScrollableMessage(
-                      apiErrorMessage(error, fallback: 'Could not load your orders. Pull down to retry.'),
+                      apiErrorMessage(
+                        error,
+                        fallback: 'Could not load your orders. Pull down to retry.',
+                      ),
                       color: AppColors.error,
                     ),
                   ),
@@ -109,6 +129,7 @@ class _WorkerTablesScreenState extends ConsumerState<WorkerTablesScreen> {
         ),
       ),
       bottomNavigationBar: BottomActionBar(
+        style: BottomBarStyle.raised,
         actions: [BottomAction(icon: Icons.arrow_back, label: 'Back', onTap: () => context.pop())],
       ),
     );
@@ -118,11 +139,14 @@ class _WorkerTablesScreenState extends ConsumerState<WorkerTablesScreen> {
     if (orders.isEmpty) return const _ScrollableMessage('You have no open orders.');
 
     final sorted = [...orders]
-      ..sort((a, b) => (tableNumbers[a.tableId] ?? 1 << 16).compareTo(tableNumbers[b.tableId] ?? 1 << 16));
+      ..sort(
+        (a, b) =>
+            (tableNumbers[a.tableId] ?? 1 << 16).compareTo(tableNumbers[b.tableId] ?? 1 << 16),
+      );
 
     return ListView.separated(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.only(bottom: 24),
+      padding: const EdgeInsets.fromLTRB(24, 6, 24, 24),
       itemCount: sorted.length,
       separatorBuilder: (context, index) => const SizedBox(height: 12),
       itemBuilder: (context, index) {
@@ -132,11 +156,27 @@ class _WorkerTablesScreenState extends ConsumerState<WorkerTablesScreen> {
         final isBusy = _busyOrderId == order.id;
 
         return Container(
-          padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-          decoration: AppDecorations.card,
+          padding: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.all(Radius.circular(20)),
+            boxShadow: AppShadows.row,
+          ),
           child: Row(
             children: [
-              const Icon(Icons.table_restaurant_outlined, color: AppColors.primary),
+              Container(
+                width: 40,
+                height: 40,
+                decoration: const BoxDecoration(
+                  gradient: AppGradients.iconTileActive,
+                  borderRadius: BorderRadius.all(Radius.circular(14)),
+                ),
+                child: const Icon(
+                  Icons.table_restaurant_outlined,
+                  color: AppColors.primary,
+                  size: 21,
+                ),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
@@ -147,17 +187,21 @@ class _WorkerTablesScreenState extends ConsumerState<WorkerTablesScreen> {
               if (isBusy)
                 const Padding(
                   padding: EdgeInsets.all(10),
-                  child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                  child: SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
                 )
               else ...[
-                SquareIconButton(
+                TileIconButton(
                   icon: Icons.delete_outline,
                   color: AppColors.danger,
                   tooltip: 'Delete order',
                   onPressed: _busyOrderId == null ? () => _delete(order, label) : null,
                 ),
                 const SizedBox(width: 8),
-                SquareIconButton(
+                TileIconButton(
                   icon: Icons.edit_outlined,
                   filled: true,
                   tooltip: 'Edit order',
@@ -186,8 +230,15 @@ class _ScrollableMessage extends StatelessWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         child: SizedBox(
           height: constraints.maxHeight,
-          child: Center(
-            child: Text(message, style: TextStyle(color: color), textAlign: TextAlign.center),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Center(
+              child: Text(
+                message,
+                style: TextStyle(color: color),
+                textAlign: TextAlign.center,
+              ),
+            ),
           ),
         ),
       ),
