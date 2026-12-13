@@ -6,6 +6,7 @@ import 'package:konofrontend/core/routes.dart';
 import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/bottom_action_bar.dart';
 import 'package:konofrontend/core/widgets/gradient_app_bar.dart';
+import 'package:konofrontend/core/widgets/icon_tile.dart';
 import 'package:konofrontend/core/widgets/tile_icon_button.dart';
 import 'package:konofrontend/features/worker/data/order_repository.dart';
 import 'package:konofrontend/features/worker/domain/order.dart';
@@ -164,19 +165,7 @@ class _WorkerTablesScreenState extends ConsumerState<WorkerTablesScreen> {
           ),
           child: Row(
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: const BoxDecoration(
-                  gradient: AppGradients.iconTileActive,
-                  borderRadius: BorderRadius.all(Radius.circular(14)),
-                ),
-                child: const Icon(
-                  Icons.table_restaurant_outlined,
-                  color: AppColors.primary,
-                  size: 21,
-                ),
-              ),
+              const IconTile(icon: Icons.table_restaurant_outlined),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(

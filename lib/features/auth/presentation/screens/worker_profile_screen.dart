@@ -6,7 +6,7 @@ import 'package:konofrontend/core/routes.dart';
 import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/app_text_field.dart';
 import 'package:konofrontend/core/widgets/bottom_button_scaffold.dart';
-import 'package:konofrontend/core/widgets/tappable_card.dart';
+import 'package:konofrontend/core/widgets/icon_tile.dart';
 import 'package:konofrontend/features/auth/data/logout.dart';
 import 'package:konofrontend/features/worker/data/invite_repository.dart';
 import 'package:konofrontend/features/worker/data/menu_sync.dart';
@@ -75,19 +75,27 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final labelStyle = Theme.of(context).inputDecorationTheme.labelStyle;
+    final sectionStyle = Theme.of(context).inputDecorationTheme.labelStyle?.copyWith(
+      color: AppColors.primaryDark,
+      fontSize: 12,
+      letterSpacing: 0.6,
+    );
     final isWorker = ref.watch(accessTokenClaimsProvider).value?['accountType'] == 'worker';
 
     return BottomButtonScaffold(
       buttonLabel: 'Save changes',
       buttonIcon: Icons.save_outlined,
       onButtonPressed: () {},
+      backgroundColor: AppColors.surface,
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('PROFILE', style: labelStyle),
+            Padding(
+              padding: const EdgeInsets.only(left: 4),
+              child: Text('PROFILE', style: sectionStyle),
+            ),
             const SizedBox(height: 12),
             Row(
               children: [
@@ -95,11 +103,11 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
                   width: 64,
                   height: 64,
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
+                  decoration: const BoxDecoration(
+                    gradient: AppGradients.action,
+                    borderRadius: BorderRadius.all(Radius.circular(20)),
                   ),
-                  child: const Icon(Icons.person, color: AppColors.primary, size: 32),
+                  child: const Icon(Icons.person, color: Colors.white, size: 32),
                 ),
                 const SizedBox(width: 16),
                 Column(
@@ -123,37 +131,57 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
               ],
             ),
             const SizedBox(height: 24),
-            const AppTextField(label: 'Full name', hint: 'Marko Marković', maxLength: 50),
-            const AppTextField(label: 'Username', hint: 'marko_m', maxLength: 25),
+            const AppTextField(
+              label: 'Full name',
+              hint: 'Marko Marković',
+              maxLength: 50,
+              tinted: true,
+            ),
+            const AppTextField(label: 'Username', hint: 'marko_m', maxLength: 25, tinted: true),
             const AppTextField(
               label: 'E-mail',
               hint: 'marko.markovic@kono.rest',
               keyboardType: TextInputType.emailAddress,
               maxLength: 50,
+              tinted: true,
             ),
             const AppTextField(
               label: 'Phone number',
               hint: '+1 234 567 8900',
               keyboardType: TextInputType.phone,
               maxLength: 15,
+              tinted: true,
             ),
             const SizedBox(height: 16),
-            Text('SETTINGS', style: labelStyle),
+            Padding(
+              padding: const EdgeInsets.only(left: 4),
+              child: Text('SETTINGS', style: sectionStyle),
+            ),
             const SizedBox(height: 12),
             Container(
-              decoration: AppDecorations.card,
+              clipBehavior: Clip.antiAlias,
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.all(Radius.circular(20)),
+                boxShadow: AppShadows.row,
+              ),
               child: Column(
                 children: [
                   SwitchListTile(
                     value: false,
                     onChanged: (_) {},
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 12),
                     activeThumbColor: AppColors.primary,
-                    secondary: const Icon(Icons.dark_mode_outlined, color: AppColors.primary),
+                    inactiveThumbColor: AppColors.iconMuted,
+                    inactiveTrackColor: AppColors.tileActiveShade,
+                    trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+                    secondary: const IconTile(icon: Icons.dark_mode_outlined),
                     title: const Text('Dark mode'),
                   ),
-                  const Divider(height: 1, color: AppColors.border),
+                  const Divider(height: 1, color: AppColors.tileShade),
                   ListTile(
-                    leading: const Icon(Icons.language, color: AppColors.primary),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                    leading: const IconTile(icon: Icons.language),
                     title: const Text('Language'),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -171,48 +199,77 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
               ),
             ),
             const SizedBox(height: 24),
-            TappableCard(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              onTap: _logout,
-              child: const Row(
-                children: [
-                  Icon(Icons.logout, color: AppColors.primary),
-                  SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      'Log out',
-                      style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            _ActionCard(icon: Icons.logout, label: 'Log out', onTap: _logout),
             if (isWorker) ...[
               const SizedBox(height: 12),
-              TappableCard(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              _ActionCard(
+                icon: Icons.exit_to_app,
+                label: 'Leave restaurant',
+                color: AppColors.danger,
+                isBusy: _isLeaving,
                 onTap: _isLeaving ? null : _leaveRestaurant,
-                child: Row(
-                  children: [
-                    _isLeaving
-                        ? const SizedBox(
-                            width: 24,
-                            height: 24,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.exit_to_app, color: AppColors.primary),
-                    const SizedBox(width: 12),
-                    const Expanded(
-                      child: Text(
-                        'Leave restaurant',
-                        style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700),
-                      ),
-                    ),
-                  ],
-                ),
               ),
             ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ActionCard extends StatelessWidget {
+  const _ActionCard({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.color = AppColors.primary,
+    this.isBusy = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+  final Color color;
+  final bool isBusy;
+
+  static const _radius = BorderRadius.all(Radius.circular(20));
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: _radius,
+        boxShadow: AppShadows.row,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: _radius,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(
+              children: [
+                isBusy
+                    ? const SizedBox.square(
+                        dimension: 40,
+                        child: Padding(
+                          padding: EdgeInsets.all(10),
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      )
+                    : IconTile(icon: icon, color: color),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    label,
+                    style: TextStyle(color: color, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
