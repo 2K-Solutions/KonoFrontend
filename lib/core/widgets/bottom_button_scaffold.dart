@@ -9,6 +9,7 @@ class BottomButtonScaffold extends StatelessWidget {
     required this.onButtonPressed,
     this.buttonIcon,
     this.showAppBar = true,
+    this.backgroundColor,
   });
 
   final Widget body;
@@ -16,10 +17,12 @@ class BottomButtonScaffold extends StatelessWidget {
   final VoidCallback onButtonPressed;
   final IconData? buttonIcon;
   final bool showAppBar;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: backgroundColor,
       appBar: showAppBar ? AppBar() : null,
       body: SafeArea(bottom: false, child: body),
       bottomNavigationBar: SafeArea(
