@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:konofrontend/core/widgets/gradient_app_bar.dart';
 import 'package:konofrontend/core/widgets/primary_button.dart';
 
 class BottomButtonScaffold extends StatelessWidget {
@@ -23,7 +24,7 @@ class BottomButtonScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: backgroundColor,
-      appBar: showAppBar ? AppBar() : null,
+      appBar: showAppBar ? const GradientAppBar() : null,
       body: SafeArea(bottom: false, child: body),
       bottomNavigationBar: SafeArea(
         top: false,

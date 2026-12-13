@@ -6,7 +6,7 @@ class AppColors {
   static const textDark = Color(0xFF1A1A1A);
   static const textMuted = Color(0xFF6B6B6B);
   static const border = Color(0xFFE0E0E0);
-  static const error = Color(0xFF1D4ED8);
+  static const error = Color(0xFFDC2626);
   static const success = Color(0xFF16A34A);
   static const danger = Color(0xFFDC2626);
   static const primaryDark = Color(0xFF7E113A);

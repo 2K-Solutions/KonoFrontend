@@ -69,10 +69,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (!mounted) return;
 
     if (result.success) {
-      await ref.read(tokenStorageProvider).saveTokens(
-            accessToken: result.accessToken!,
-            refreshToken: result.refreshToken!,
-          );
+      await ref
+          .read(tokenStorageProvider)
+          .saveTokens(accessToken: result.accessToken!, refreshToken: result.refreshToken!);
       if (!mounted) return;
       context.go(AppRoutes.homeFor(result.accountType));
       return;
@@ -89,6 +88,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return BottomButtonScaffold(
       buttonLabel: _isLoading ? 'Logging in...' : 'Log in',
       onButtonPressed: _isLoading ? () {} : _submit,
+      backgroundColor: AppColors.surface,
       body: Padding(
         padding: const EdgeInsets.fromLTRB(24, 32, 24, 0),
         child: Form(
@@ -109,6 +109,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 validator: Validators.email,
                 keyboardType: TextInputType.emailAddress,
                 maxLength: 50,
+                tinted: true,
               ),
               AppTextField(
                 label: 'Password',
@@ -117,6 +118,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 validator: (value) => Validators.required(value, 'Password'),
                 obscureText: true,
                 maxLength: 32,
+                tinted: true,
               ),
               Align(
                 alignment: Alignment.centerLeft,
@@ -124,6 +126,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.primary,
                     padding: EdgeInsets.zero,
+                    textStyle: Theme.of(
+                      context,
+                    ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
                   ),
                   onPressed: () {},
                   child: const Text('Forgot your password?'),
