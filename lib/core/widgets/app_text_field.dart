@@ -38,7 +38,9 @@ class _AppTextFieldState extends State<AppTextField> {
 
   @override
   Widget build(BuildContext context) {
-    final labelStyle = Theme.of(context).inputDecorationTheme.labelStyle;
+    final labelStyle = widget.tinted
+        ? AppTextStyles.sectionLabel
+        : Theme.of(context).inputDecorationTheme.labelStyle;
     final field = TextFormField(
       controller: widget.controller,
       validator: widget.validator,
@@ -56,16 +58,7 @@ class _AppTextFieldState extends State<AppTextField> {
         children: [
           Padding(
             padding: EdgeInsets.only(left: widget.tinted ? 4 : 0),
-            child: Text(
-              widget.label.toUpperCase(),
-              style: widget.tinted
-                  ? labelStyle?.copyWith(
-                      color: AppColors.primaryDark,
-                      fontSize: 12,
-                      letterSpacing: 0.6,
-                    )
-                  : labelStyle,
-            ),
+            child: Text(widget.label.toUpperCase(), style: labelStyle),
           ),
           SizedBox(height: widget.tinted ? 14 : 6),
           field,

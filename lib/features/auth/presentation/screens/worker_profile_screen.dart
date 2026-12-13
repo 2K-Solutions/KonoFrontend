@@ -75,11 +75,6 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final sectionStyle = Theme.of(context).inputDecorationTheme.labelStyle?.copyWith(
-      color: AppColors.primaryDark,
-      fontSize: 12,
-      letterSpacing: 0.6,
-    );
     final isWorker = ref.watch(accessTokenClaimsProvider).value?['accountType'] == 'worker';
 
     return BottomButtonScaffold(
@@ -94,7 +89,7 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.only(left: 4),
-              child: Text('PROFILE', style: sectionStyle),
+              child: Text('PROFILE', style: AppTextStyles.sectionLabel),
             ),
             const SizedBox(height: 12),
             Row(
@@ -155,7 +150,7 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.only(left: 4),
-              child: Text('SETTINGS', style: sectionStyle),
+              child: Text('SETTINGS', style: AppTextStyles.sectionLabel),
             ),
             const SizedBox(height: 12),
             Container(

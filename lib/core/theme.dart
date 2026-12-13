@@ -38,6 +38,13 @@ class AppGradients {
     stops: [0, 0.45, 1],
   );
 
+  static const panel = LinearGradient(
+    begin: Alignment(-0.35, -1),
+    end: Alignment(0.35, 1),
+    colors: [AppColors.primaryLight, AppColors.primaryMedium, AppColors.primaryDark],
+    stops: [0, 0.45, 1],
+  );
+
   static const iconTile = LinearGradient(
     begin: Alignment(-0.8, -1.14),
     end: Alignment(0.8, 1.14),
@@ -68,6 +75,17 @@ class AppShadows {
   static const selectedRow = [
     BoxShadow(color: Color(0x1A971746), blurRadius: 8, offset: Offset(0, 3)),
   ];
+}
+
+class AppTextStyles {
+  const AppTextStyles._();
+
+  static const sectionLabel = TextStyle(
+    color: AppColors.primaryDark,
+    fontSize: 12,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0.6,
+  );
 }
 
 class AppShapes {

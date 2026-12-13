@@ -5,6 +5,7 @@ import 'package:konofrontend/core/network/token_storage.dart';
 import 'package:konofrontend/core/routes.dart';
 import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/bottom_button_scaffold.dart';
+import 'package:konofrontend/core/widgets/gradient_icon_button.dart';
 import 'package:konofrontend/features/notifications/push_notifications.dart';
 import 'package:konofrontend/features/worker/data/invite_repository.dart';
 import 'package:konofrontend/features/worker/data/menu_sync.dart';
@@ -136,28 +137,10 @@ class _WorkerInvitesScreenState extends ConsumerState<WorkerInvitesScreen> {
           Positioned(
             top: 16,
             right: 16,
-            child: SizedBox(
-              width: 56,
-              height: 56,
-              child: Tooltip(
-                message: 'Profile',
-                child: DecoratedBox(
-                  decoration: const BoxDecoration(
-                    gradient: AppGradients.action,
-                    borderRadius: BorderRadius.all(Radius.circular(18)),
-                  ),
-                  child: Material(
-                    type: MaterialType.transparency,
-                    child: InkWell(
-                      onTap: () => context.push(AppRoutes.workerProfile),
-                      borderRadius: const BorderRadius.all(Radius.circular(18)),
-                      child: const Center(
-                        child: Icon(Icons.person_outline, color: Colors.white, size: 28),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+            child: GradientIconButton(
+              icon: Icons.person_outline,
+              tooltip: 'Profile',
+              onPressed: () => context.push(AppRoutes.workerProfile),
             ),
           ),
         ],
