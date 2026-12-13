@@ -5,7 +5,8 @@ import 'package:konofrontend/core/routes.dart';
 import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/app_text_field.dart';
 import 'package:konofrontend/core/widgets/bottom_action_bar.dart';
-import 'package:konofrontend/core/widgets/square_icon_button.dart';
+import 'package:konofrontend/core/widgets/gradient_app_bar.dart';
+import 'package:konofrontend/core/widgets/tile_icon_button.dart';
 import 'package:konofrontend/features/worker/data/menu_sync.dart';
 import 'package:konofrontend/features/worker/data/order_draft.dart';
 import 'package:konofrontend/features/worker/domain/menu_item.dart';
@@ -45,7 +46,11 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
 
   Future<void> _editNote(MenuItem item) async {
     final draft = ref.read(orderDraftProvider(widget.draftKey));
-    final note = await showItemNoteDialog(context, itemName: item.name, initialNote: draft.noteOf(item.id));
+    final note = await showItemNoteDialog(
+      context,
+      itemName: item.name,
+      initialNote: draft.noteOf(item.id),
+    );
     if (note == null || !mounted) return;
     // Adding a note to an item that isn't ordered yet orders one; an empty note there is a no-op.
     if (note.isEmpty && draft.quantityOf(item.id) == 0) return;
@@ -93,9 +98,13 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
     final draft = ref.watch(orderDraftProvider(widget.draftKey));
 
     return Scaffold(
-      appBar: AppBar(
+      backgroundColor: AppColors.surface,
+      appBar: GradientAppBar(
         bottom: _isSending
-            ? const PreferredSize(preferredSize: Size.fromHeight(4), child: LinearProgressIndicator())
+            ? const PreferredSize(
+                preferredSize: Size.fromHeight(4),
+                child: LinearProgressIndicator(),
+              )
             : null,
         actions: [
           IconButton(
@@ -115,23 +124,42 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
             icon: Icon(_isDrinks ? Icons.restaurant_outlined : Icons.local_bar_outlined),
             label: Text(_isDrinks ? 'Food' : 'Drinks'),
             style: TextButton.styleFrom(
+              backgroundColor: AppColors.headerButton,
               foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(14)),
+              ),
               textStyle: const TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 14),
         ],
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+          padding: const EdgeInsets.only(top: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(_isDrinks ? 'Drinks' : 'Food', style: Theme.of(context).textTheme.headlineSmall),
-              const SizedBox(height: 4),
-              Text('Tap + to add items to the order.', style: TextStyle(color: AppColors.textMuted)),
-              const SizedBox(height: 24),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _isDrinks ? 'Drinks' : 'Food',
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Tap + to add items to the order.',
+                      style: TextStyle(color: AppColors.textMuted),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 18),
               Expanded(
                 child: items.when(
                   data: (data) => _buildList(data, draft),
@@ -147,19 +175,26 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
-              AppTextField(
-                label: _isDrinks ? 'Search drinks' : 'Search food',
-                hint: _isDrinks ? 'Drink name' : 'Dish name',
-                controller: _searchController,
-                onChanged: (value) => setState(() => _query = value.trim()),
-                suffixIcon: const Icon(Icons.search),
+              DecoratedBox(
+                decoration: AppDecorations.searchPanel,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 18, 24, 0),
+                  child: AppTextField(
+                    label: _isDrinks ? 'Search drinks' : 'Search food',
+                    hint: _isDrinks ? 'Drink name' : 'Dish name',
+                    controller: _searchController,
+                    onChanged: (value) => setState(() => _query = value.trim()),
+                    suffixIcon: const Icon(Icons.search, color: AppColors.primary, size: 22),
+                    tinted: true,
+                  ),
+                ),
               ),
             ],
           ),
         ),
       ),
       bottomNavigationBar: BottomActionBar(
+        style: BottomBarStyle.joined,
         actions: [
           BottomAction(icon: Icons.arrow_back, label: 'Back', onTap: () => context.pop()),
           if (_isEditingOrder)
@@ -192,10 +227,13 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
       return _EmptyMessage(_isDrinks ? 'No drinks on the menu yet.' : 'No food on the menu yet.');
     }
     if (items.isEmpty) {
-      return _EmptyMessage(_isDrinks ? 'No drinks match your search.' : 'No food matches your search.');
+      return _EmptyMessage(
+        _isDrinks ? 'No drinks match your search.' : 'No food matches your search.',
+      );
     }
 
     return ListView.separated(
+      padding: const EdgeInsets.fromLTRB(24, 6, 24, 6),
       itemCount: items.length,
       separatorBuilder: (context, index) => const SizedBox(height: 12),
       itemBuilder: (context, index) {
@@ -238,12 +276,19 @@ class _MenuItemRow extends StatelessWidget {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border.all(color: isSelected ? AppColors.primary : AppColors.border),
-        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: isSelected ? AppColors.selectedBorder : Colors.transparent,
+          width: 1.5,
+        ),
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: isSelected ? AppShadows.selectedRow : AppShadows.row,
       ),
       child: Row(
         children: [
-          SquareIconButton(icon: Icons.remove, onPressed: isSelected ? onRemove : null),
+          TileIconButton(
+            icon: isSelected ? Icons.remove : Icons.image_outlined,
+            onPressed: isSelected ? onRemove : null,
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -261,12 +306,19 @@ class _MenuItemRow extends StatelessWidget {
             ),
           ),
           if (isSelected)
-            Text(
-              '$quantity×',
-              style: const TextStyle(
-                color: AppColors.primary,
-                fontWeight: FontWeight.w800,
-                fontSize: 16,
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+              decoration: const BoxDecoration(
+                color: AppColors.tileShade,
+                borderRadius: BorderRadius.all(Radius.circular(10)),
+              ),
+              child: Text(
+                '$quantity×',
+                style: const TextStyle(
+                  color: AppColors.primaryDark,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 15,
+                ),
               ),
             ),
           IconButton(
@@ -275,7 +327,7 @@ class _MenuItemRow extends StatelessWidget {
             color: hasNote ? AppColors.primary : AppColors.textMuted,
             tooltip: hasNote ? 'Edit note' : 'Add note',
           ),
-          SquareIconButton(icon: Icons.add, onPressed: onAdd, filled: true),
+          TileIconButton(icon: Icons.add, onPressed: onAdd, filled: true),
         ],
       ),
     );

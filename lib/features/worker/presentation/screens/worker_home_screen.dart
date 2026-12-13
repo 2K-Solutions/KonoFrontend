@@ -5,7 +5,8 @@ import 'package:konofrontend/core/network/api_error.dart';
 import 'package:konofrontend/core/routes.dart';
 import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/bottom_action_bar.dart';
-import 'package:konofrontend/core/widgets/icon_menu_card.dart';
+import 'package:konofrontend/core/widgets/gradient_app_bar.dart';
+import 'package:konofrontend/core/widgets/raised_menu_card.dart';
 import 'package:konofrontend/features/notifications/push_notifications.dart';
 import 'package:konofrontend/features/worker/data/menu_sync.dart';
 import 'package:konofrontend/features/worker/data/order_service.dart';
@@ -73,9 +74,14 @@ class _WorkerHomeScreenState extends ConsumerState<WorkerHomeScreen> {
     ref.watch(pushNotificationsProvider);
 
     return Scaffold(
-      appBar: AppBar(
+      backgroundColor: AppColors.surface,
+      appBar: GradientAppBar(
+        onBack: () => context.go(AppRoutes.roleSelection),
         bottom: _isFindingOrder
-            ? const PreferredSize(preferredSize: Size.fromHeight(4), child: LinearProgressIndicator())
+            ? const PreferredSize(
+                preferredSize: Size.fromHeight(4),
+                child: LinearProgressIndicator(),
+              )
             : null,
       ),
       body: SafeArea(
@@ -89,19 +95,17 @@ class _WorkerHomeScreenState extends ConsumerState<WorkerHomeScreen> {
               Text('Choose a category to start.', style: TextStyle(color: AppColors.textMuted)),
               const SizedBox(height: 24),
               Expanded(
-                child: IconMenuCard(
+                child: RaisedMenuCard(
                   icon: Icons.local_bar_outlined,
                   label: 'Drinks',
-                  borderColor: AppColors.primary,
                   onTap: () => context.push(AppRoutes.workerDrinks),
                 ),
               ),
               const SizedBox(height: 16),
               Expanded(
-                child: IconMenuCard(
+                child: RaisedMenuCard(
                   icon: Icons.restaurant_outlined,
                   label: 'Food',
-                  borderColor: AppColors.primary,
                   onTap: () => context.push(AppRoutes.workerFood),
                 ),
               ),
@@ -110,6 +114,7 @@ class _WorkerHomeScreenState extends ConsumerState<WorkerHomeScreen> {
         ),
       ),
       bottomNavigationBar: BottomActionBar(
+        style: BottomBarStyle.raised,
         actions: [
           BottomAction(
             icon: Icons.settings_outlined,

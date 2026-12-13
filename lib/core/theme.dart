@@ -9,6 +9,63 @@ class AppColors {
   static const error = Color(0xFF1D4ED8);
   static const success = Color(0xFF16A34A);
   static const danger = Color(0xFFDC2626);
+  static const primaryDark = Color(0xFF7E113A);
+  static const primaryMedium = Color(0xFF9E1A4B);
+  static const primaryLight = Color(0xFFB72D63);
+  static const surface = Color(0xFFF7F4F5);
+  static const tileLight = Color(0xFFFAFAFB);
+  static const tileShade = Color(0xFFF3F3F5);
+  static const textSoft = Color(0xFF3B3236);
+  static const tileActive = Color(0xFFF5F5F7);
+  static const tileActiveShade = Color(0xFFECECEF);
+  static const iconDisabled = Color(0xFFCFC7CB);
+  static const fieldFill = Color(0xFFFBEFF4);
+  static const fieldBorder = Color(0x8C971746);
+  static const fieldHint = Color(0xFF98707F);
+  static const headerButton = Color(0x29FFFFFF);
+  static const selectedBorder = Color(0x73971746);
+}
+
+class AppGradients {
+  const AppGradients._();
+
+  static const header = LinearGradient(
+    begin: Alignment(-0.74, -3.4),
+    end: Alignment(0.74, 3.4),
+    colors: [AppColors.primaryLight, AppColors.primaryMedium, AppColors.primaryDark],
+    stops: [0, 0.45, 1],
+  );
+
+  static const iconTile = LinearGradient(
+    begin: Alignment(-0.8, -1.14),
+    end: Alignment(0.8, 1.14),
+    colors: [AppColors.tileLight, AppColors.tileShade],
+  );
+
+  static const iconTileActive = LinearGradient(
+    begin: Alignment(-0.8, -1.14),
+    end: Alignment(0.8, 1.14),
+    colors: [AppColors.tileActive, AppColors.tileActiveShade],
+  );
+
+  static const action = LinearGradient(
+    begin: Alignment(-0.8, -1.14),
+    end: Alignment(0.8, 1.14),
+    colors: [AppColors.primaryLight, AppColors.primary, AppColors.primaryDark],
+    stops: [0, 0.6, 1],
+  );
+}
+
+class AppShadows {
+  const AppShadows._();
+
+  static const card = [BoxShadow(color: Color(0x0F000000), blurRadius: 8, offset: Offset(0, 3))];
+
+  static const row = [BoxShadow(color: Color(0x0D000000), blurRadius: 6, offset: Offset(0, 2))];
+
+  static const selectedRow = [
+    BoxShadow(color: Color(0x1A971746), blurRadius: 8, offset: Offset(0, 3)),
+  ];
 }
 
 class AppDecorations {
@@ -18,6 +75,23 @@ class AppDecorations {
     color: Colors.white,
     border: Border.all(color: AppColors.border),
     borderRadius: BorderRadius.circular(8),
+  );
+
+  static const BoxDecoration bottomBar = BoxDecoration(
+    color: Colors.white,
+    border: Border(top: BorderSide(color: AppColors.border)),
+  );
+
+  static const BoxDecoration raisedBottomBar = BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+  );
+
+  static const BoxDecoration joinedBottomBar = BoxDecoration(color: Colors.white);
+
+  static const BoxDecoration searchPanel = BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
   );
 }
 

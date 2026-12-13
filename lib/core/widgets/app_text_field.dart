@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:konofrontend/core/theme.dart';
 
 class AppTextField extends StatefulWidget {
   const AppTextField({
@@ -12,6 +13,7 @@ class AppTextField extends StatefulWidget {
     this.maxLength,
     this.suffixIcon,
     this.onChanged,
+    this.tinted = false,
   });
 
   final String label;
@@ -23,6 +25,7 @@ class AppTextField extends StatefulWidget {
   final int? maxLength;
   final Widget? suffixIcon;
   final ValueChanged<String>? onChanged;
+  final bool tinted;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -31,34 +34,71 @@ class AppTextField extends StatefulWidget {
 class _AppTextFieldState extends State<AppTextField> {
   late bool _obscure = widget.obscureText;
 
+  static const _tintedRadius = BorderRadius.all(Radius.circular(18));
+
   @override
   Widget build(BuildContext context) {
+    final labelStyle = Theme.of(context).inputDecorationTheme.labelStyle;
+    final field = TextFormField(
+      controller: widget.controller,
+      validator: widget.validator,
+      onChanged: widget.onChanged,
+      obscureText: _obscure,
+      keyboardType: widget.keyboardType,
+      maxLength: widget.maxLength,
+      decoration: _decoration(),
+    );
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(widget.label.toUpperCase(), style: Theme.of(context).inputDecorationTheme.labelStyle),
-          const SizedBox(height: 6),
-          TextFormField(
-            controller: widget.controller,
-            validator: widget.validator,
-            onChanged: widget.onChanged,
-            obscureText: _obscure,
-            keyboardType: widget.keyboardType,
-            maxLength: widget.maxLength,
-            decoration: InputDecoration(
-              hintText: widget.hint,
-              counterText: '',
-              suffixIcon: widget.obscureText
-                  ? IconButton(
-                      icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
-                      onPressed: () => setState(() => _obscure = !_obscure),
+          Padding(
+            padding: EdgeInsets.only(left: widget.tinted ? 4 : 0),
+            child: Text(
+              widget.label.toUpperCase(),
+              style: widget.tinted
+                  ? labelStyle?.copyWith(
+                      color: AppColors.primaryDark,
+                      fontSize: 12,
+                      letterSpacing: 0.6,
                     )
-                  : widget.suffixIcon,
+                  : labelStyle,
             ),
           ),
+          SizedBox(height: widget.tinted ? 14 : 6),
+          field,
         ],
+      ),
+    );
+  }
+
+  InputDecoration _decoration() {
+    final decoration = InputDecoration(
+      hintText: widget.hint,
+      counterText: '',
+      suffixIcon: widget.obscureText
+          ? IconButton(
+              icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+              onPressed: () => setState(() => _obscure = !_obscure),
+            )
+          : widget.suffixIcon,
+    );
+    if (!widget.tinted) return decoration;
+
+    const border = OutlineInputBorder(
+      borderRadius: _tintedRadius,
+      borderSide: BorderSide(color: AppColors.fieldBorder, width: 1.5),
+    );
+    return decoration.copyWith(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+      fillColor: AppColors.fieldFill,
+      hintStyle: const TextStyle(color: AppColors.fieldHint),
+      border: border,
+      enabledBorder: border,
+      focusedBorder: border.copyWith(
+        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
       ),
     );
   }

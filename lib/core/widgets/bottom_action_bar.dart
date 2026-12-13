@@ -15,23 +15,41 @@ class BottomAction {
   final Color color;
 }
 
+enum BottomBarStyle { standard, raised, joined }
+
 class BottomActionBar extends StatelessWidget {
-  const BottomActionBar({super.key, required this.actions});
+  const BottomActionBar({super.key, required this.actions, this.style = BottomBarStyle.standard});
 
   final List<BottomAction> actions;
+  final BottomBarStyle style;
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
-      child: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          border: Border(top: BorderSide(color: AppColors.border)),
-        ),
+    final isSoft = style != BottomBarStyle.standard;
+
+    return DecoratedBox(
+      decoration: switch (style) {
+        BottomBarStyle.standard => AppDecorations.bottomBar,
+        BottomBarStyle.raised => AppDecorations.raisedBottomBar,
+        BottomBarStyle.joined => AppDecorations.joinedBottomBar,
+      },
+      child: SafeArea(
+        top: false,
         child: Row(
           children: [
-            for (final action in actions) Expanded(child: _BottomActionButton(action: action)),
+            for (final action in actions)
+              Expanded(
+                child: _BottomActionButton(
+                  action: action,
+                  labelStyle: TextStyle(
+                    color: isSoft && action.color == AppColors.primary
+                        ? AppColors.textSoft
+                        : action.color,
+                    fontWeight: isSoft ? FontWeight.w600 : FontWeight.w700,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
           ],
         ),
       ),
@@ -40,9 +58,10 @@ class BottomActionBar extends StatelessWidget {
 }
 
 class _BottomActionButton extends StatelessWidget {
-  const _BottomActionButton({required this.action});
+  const _BottomActionButton({required this.action, required this.labelStyle});
 
   final BottomAction action;
+  final TextStyle labelStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -55,10 +74,7 @@ class _BottomActionButton extends StatelessWidget {
           children: [
             Icon(action.icon, color: action.color, size: 28),
             const SizedBox(height: 4),
-            Text(
-              action.label,
-              style: TextStyle(color: action.color, fontWeight: FontWeight.w700, fontSize: 13),
-            ),
+            Text(action.label, style: labelStyle),
           ],
         ),
       ),
