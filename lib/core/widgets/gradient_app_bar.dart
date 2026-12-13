@@ -3,9 +3,10 @@ import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/bold_back_button.dart';
 
 class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const GradientAppBar({super.key, this.onBack, this.actions, this.bottom});
+  const GradientAppBar({super.key, this.onBack, this.title, this.actions, this.bottom});
 
   final VoidCallback? onBack;
+  final Widget? title;
   final List<Widget>? actions;
   final PreferredSizeWidget? bottom;
 
@@ -23,6 +24,7 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
         forceMaterialTransparency: true,
         foregroundColor: Colors.white,
         leading: back == null ? null : BoldBackButton(onPressed: back),
+        title: title,
         actions: actions,
         bottom: bottom,
       ),
