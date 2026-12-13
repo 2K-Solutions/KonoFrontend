@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:konofrontend/core/theme.dart';
+import 'package:konofrontend/core/widgets/bold_back_button.dart';
 
 // Returns the new note (possibly empty), or null when the worker backs out.
-Future<String?> showItemNoteDialog(BuildContext context, {required String itemName, String initialNote = ''}) {
+Future<String?> showItemNoteDialog(
+  BuildContext context, {
+  required String itemName,
+  String initialNote = '',
+}) {
   return showDialog<String>(
     context: context,
     builder: (context) => _ItemNoteDialog(itemName: itemName, initialNote: initialNote),
@@ -30,10 +35,15 @@ class _ItemNoteDialogState extends State<_ItemNoteDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
+    const noBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.all(Radius.circular(14)),
+      borderSide: BorderSide.none,
+    );
 
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      backgroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      shape: AppShapes.dialog,
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -42,7 +52,10 @@ class _ItemNoteDialogState extends State<_ItemNoteDialog> {
           children: [
             Text(widget.itemName, style: Theme.of(context).textTheme.headlineSmall),
             const SizedBox(height: 4),
-            Text('Add a note for the kitchen or bar.', style: TextStyle(color: AppColors.textMuted)),
+            Text(
+              'Add a note for the kitchen or bar.',
+              style: TextStyle(color: AppColors.textMuted),
+            ),
             const SizedBox(height: 16),
             TextField(
               controller: _controller,
@@ -51,21 +64,30 @@ class _ItemNoteDialogState extends State<_ItemNoteDialog> {
               maxLines: 6,
               maxLength: 200,
               textCapitalization: TextCapitalization.sentences,
-              decoration: const InputDecoration(hintText: 'e.g. medium-rare, no rosemary (allergy)'),
+              decoration: const InputDecoration(
+                hintText: 'e.g. medium-rare, no rosemary (allergy)',
+                hintStyle: TextStyle(color: AppColors.fieldHint),
+                fillColor: AppColors.fieldFill,
+                contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                border: noBorder,
+                enabledBorder: noBorder,
+                focusedBorder: noBorder,
+                counterStyle: TextStyle(color: AppColors.fieldHint),
+              ),
             ),
             const SizedBox(height: 16),
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(
+                  child: TextButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    style: OutlinedButton.styleFrom(
+                    style: TextButton.styleFrom(
+                      backgroundColor: AppColors.tileActiveShade,
                       foregroundColor: AppColors.primary,
-                      side: const BorderSide(color: AppColors.primary),
                       minimumSize: const Size(0, 48),
-                      shape: buttonShape,
+                      shape: AppShapes.tile,
                     ),
-                    child: const Icon(Icons.arrow_back),
+                    child: const BoldBackArrow(color: AppColors.primary),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -75,9 +97,9 @@ class _ItemNoteDialogState extends State<_ItemNoteDialog> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.success,
                       minimumSize: const Size(0, 48),
-                      shape: buttonShape,
+                      shape: AppShapes.tile,
                     ),
-                    child: const Icon(Icons.check),
+                    child: const Icon(Icons.check, size: 24),
                   ),
                 ),
               ],

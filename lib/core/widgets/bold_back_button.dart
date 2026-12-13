@@ -10,10 +10,21 @@ class BoldBackButton extends StatelessWidget {
     return IconButton(
       onPressed: onPressed,
       tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-      icon: CustomPaint(
-        size: const Size.square(24),
-        painter: _ArrowPainter(IconTheme.of(context).color ?? Colors.white),
-      ),
+      icon: const BoldBackArrow(),
+    );
+  }
+}
+
+class BoldBackArrow extends StatelessWidget {
+  const BoldBackArrow({super.key, this.color});
+
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: const Size.square(24),
+      painter: _ArrowPainter(color ?? IconTheme.of(context).color ?? Colors.white),
     );
   }
 }

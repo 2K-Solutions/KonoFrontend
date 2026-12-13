@@ -7,7 +7,11 @@ import 'package:konofrontend/features/worker/domain/restaurant_table.dart';
 
 // Asks for a table number and resolves it to one of the restaurant's tables.
 // Returns null (after telling the worker why) when cancelled or the table doesn't exist.
-Future<RestaurantTable?> pickTable(BuildContext context, WidgetRef ref, {int? initialNumber}) async {
+Future<RestaurantTable?> pickTable(
+  BuildContext context,
+  WidgetRef ref, {
+  int? initialNumber,
+}) async {
   final repository = ref.read(orderRepositoryProvider);
   final messenger = ScaffoldMessenger.of(context);
   void show(String message) => messenger
@@ -64,7 +68,9 @@ class _TableNumberDialogState extends State<TableNumberDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      backgroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      shape: AppShapes.dialog,
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -77,7 +83,10 @@ class _TableNumberDialogState extends State<TableNumberDialog> {
               width: double.infinity,
               alignment: Alignment.centerLeft,
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: AppDecorations.card,
+              decoration: const BoxDecoration(
+                color: AppColors.fieldFill,
+                borderRadius: BorderRadius.all(Radius.circular(14)),
+              ),
               child: Text(
                 _digits.isEmpty ? '–' : _digits,
                 style: TextStyle(
@@ -93,19 +102,28 @@ class _TableNumberDialogState extends State<TableNumberDialog> {
               [4, 5, 6],
               [7, 8, 9],
             ])
-              _KeyRow(children: [for (final digit in row) _DigitKey(digit: digit, onTap: _append)]),
+              _KeyRow(
+                children: [for (final digit in row) _DigitKey(digit: digit, onTap: _append)],
+              ),
             _KeyRow(
               children: [
                 _Key(
-                  color: AppColors.danger,
+                  color: AppColors.tileActiveShade,
                   onTap: _backspaceOrCancel,
                   tooltip: _digits.isEmpty ? 'Cancel' : 'Delete',
-                  child: Icon(_digits.isEmpty ? Icons.close : Icons.backspace_outlined, color: Colors.white),
+                  child: Icon(
+                    _digits.isEmpty ? Icons.close : Icons.backspace_outlined,
+                    color: AppColors.danger,
+                  ),
                 ),
                 _DigitKey(digit: 0, onTap: _append),
                 _Key(
-                  color: _digits.isEmpty ? AppColors.success.withValues(alpha: 0.3) : AppColors.success,
-                  onTap: _digits.isEmpty ? null : () => Navigator.of(context).pop(int.parse(_digits)),
+                  color: _digits.isEmpty
+                      ? AppColors.success.withValues(alpha: 0.3)
+                      : AppColors.success,
+                  onTap: _digits.isEmpty
+                      ? null
+                      : () => Navigator.of(context).pop(int.parse(_digits)),
                   tooltip: 'Confirm',
                   child: const Icon(Icons.check, color: Colors.white),
                 ),
@@ -148,11 +166,15 @@ class _DigitKey extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _Key(
-      color: const Color(0xFFF2F2F2),
+      color: AppColors.tileActiveShade,
       onTap: () => onTap(digit),
       child: Text(
         '$digit',
-        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.textDark),
+        style: const TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: AppColors.textDark,
+        ),
       ),
     );
   }
@@ -172,10 +194,10 @@ class _Key extends StatelessWidget {
       height: 56,
       child: Material(
         color: color,
-        borderRadius: BorderRadius.circular(8),
+        shape: AppShapes.tile,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(8),
+          customBorder: AppShapes.tile,
           child: Center(child: child),
         ),
       ),

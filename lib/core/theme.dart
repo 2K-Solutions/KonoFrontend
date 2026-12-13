@@ -70,6 +70,14 @@ class AppShadows {
   ];
 }
 
+class AppShapes {
+  const AppShapes._();
+
+  static const tile = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14)));
+
+  static const dialog = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(24)));
+}
+
 class AppDecorations {
   const AppDecorations._();
 
