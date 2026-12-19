@@ -35,7 +35,9 @@ class BottomActionBar extends StatelessWidget {
       },
       child: SafeArea(
         top: false,
+        minimum: const EdgeInsets.symmetric(horizontal: 8),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             for (final action in actions)
               Expanded(
@@ -68,13 +70,18 @@ class _BottomActionButton extends StatelessWidget {
     return InkWell(
       onTap: action.onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12),
+        padding: const EdgeInsets.fromLTRB(4, 12, 4, 10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(action.icon, color: action.color, size: 28),
             const SizedBox(height: 4),
-            Text(action.label, style: labelStyle),
+            Text(
+              action.label,
+              style: labelStyle.copyWith(height: 1.2),
+              textAlign: TextAlign.center,
+              maxLines: 2,
+            ),
           ],
         ),
       ),

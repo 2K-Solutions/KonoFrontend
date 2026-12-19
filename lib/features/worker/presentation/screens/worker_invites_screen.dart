@@ -236,7 +236,7 @@ class _InviteCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const buttonTextStyle = TextStyle(fontSize: 13, fontWeight: FontWeight.w700);
+    final buttonTextStyle = AppTextStyles.button.copyWith(fontSize: 13);
 
     return Container(
       padding: const EdgeInsets.all(16),

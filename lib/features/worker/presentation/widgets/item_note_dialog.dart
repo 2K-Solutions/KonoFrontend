@@ -67,7 +67,7 @@ class _ItemNoteDialogState extends State<_ItemNoteDialog> {
               decoration: const InputDecoration(
                 hintText: 'e.g. medium-rare, no rosemary (allergy)',
                 hintStyle: TextStyle(color: AppColors.fieldHint),
-                fillColor: AppColors.fieldFill,
+                fillColor: AppColors.tileActive,
                 contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 border: noBorder,
                 enabledBorder: noBorder,

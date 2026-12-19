@@ -10,8 +10,9 @@ class AppColors {
   static const success = Color(0xFF16A34A);
   static const danger = Color(0xFFDC2626);
   static const primaryDark = Color(0xFF7E113A);
-  static const primaryMedium = Color(0xFF9E1A4B);
-  static const primaryLight = Color(0xFFB72D63);
+  static const primaryMedium = Color(0xFF9A1848);
+  static const primaryLight = Color(0xFFA72255);
+  static const primaryShade = Color(0xFF8B1440);
   static const surface = Color(0xFFF7F4F5);
   static const tileLight = Color(0xFFFAFAFB);
   static const tileShade = Color(0xFFF3F3F5);
@@ -19,9 +20,9 @@ class AppColors {
   static const tileActive = Color(0xFFF5F5F7);
   static const tileActiveShade = Color(0xFFECECEF);
   static const iconDisabled = Color(0xFFCFC7CB);
-  static const fieldFill = Color(0xFFFBEFF4);
-  static const fieldBorder = Color(0x8C971746);
-  static const fieldHint = Color(0xFF98707F);
+  static const noteFill = Color(0xFFFBEFF4);
+  static const fieldBorder = Color(0xFFE4DFE1);
+  static const fieldHint = Color(0xFFA59CA0);
   static const iconMuted = Color(0xFFA59CA0);
   static const noteText = Color(0xFF7A5966);
   static const headerButton = Color(0x29FFFFFF);
@@ -34,14 +35,14 @@ class AppGradients {
   static const header = LinearGradient(
     begin: Alignment(-0.74, -3.4),
     end: Alignment(0.74, 3.4),
-    colors: [AppColors.primaryLight, AppColors.primaryMedium, AppColors.primaryDark],
+    colors: [AppColors.primaryLight, AppColors.primaryMedium, AppColors.primaryShade],
     stops: [0, 0.45, 1],
   );
 
   static const panel = LinearGradient(
     begin: Alignment(-0.35, -1),
     end: Alignment(0.35, 1),
-    colors: [AppColors.primaryLight, AppColors.primaryMedium, AppColors.primaryDark],
+    colors: [AppColors.primaryLight, AppColors.primaryMedium, AppColors.primaryShade],
     stops: [0, 0.45, 1],
   );
 
@@ -60,7 +61,7 @@ class AppGradients {
   static const action = LinearGradient(
     begin: Alignment(-0.8, -1.14),
     end: Alignment(0.8, 1.14),
-    colors: [AppColors.primaryLight, AppColors.primary, AppColors.primaryDark],
+    colors: [AppColors.primaryLight, AppColors.primary, AppColors.primaryShade],
     stops: [0, 0.6, 1],
   );
 }
@@ -79,6 +80,10 @@ class AppShadows {
 
 class AppTextStyles {
   const AppTextStyles._();
+
+  static const fontFamily = 'Inter';
+
+  static const button = TextStyle(fontFamily: fontFamily, fontWeight: FontWeight.w700);
 
   static const sectionLabel = TextStyle(
     color: AppColors.primaryDark,
@@ -123,11 +128,9 @@ class AppDecorations {
   );
 }
 
-const String _fontFamily = 'Inter';
-
 final ThemeData appTheme = ThemeData(
   useMaterial3: true,
-  fontFamily: _fontFamily,
+  fontFamily: AppTextStyles.fontFamily,
   scaffoldBackgroundColor: AppColors.background,
   colorScheme: ColorScheme.fromSeed(
     seedColor: AppColors.primary,
@@ -146,7 +149,11 @@ final ThemeData appTheme = ThemeData(
       foregroundColor: Colors.white,
       minimumSize: const Size.fromHeight(72),
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-      textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18, letterSpacing: 0.5),
+      textStyle: AppTextStyles.button.copyWith(
+        fontWeight: FontWeight.w800,
+        fontSize: 18,
+        letterSpacing: 0.5,
+      ),
     ),
   ),
   inputDecorationTheme: InputDecorationTheme(

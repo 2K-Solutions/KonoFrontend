@@ -109,7 +109,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 validator: Validators.email,
                 keyboardType: TextInputType.emailAddress,
                 maxLength: 50,
-                tinted: true,
               ),
               AppTextField(
                 label: 'Password',
@@ -118,7 +117,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 validator: (value) => Validators.required(value, 'Password'),
                 obscureText: true,
                 maxLength: 32,
-                tinted: true,
               ),
               Align(
                 alignment: Alignment.centerLeft,

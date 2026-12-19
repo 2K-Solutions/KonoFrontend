@@ -9,6 +9,7 @@ import 'package:konofrontend/core/widgets/header_icon_button.dart';
 import 'package:konofrontend/features/worker/data/order_draft.dart';
 import 'package:konofrontend/features/worker/presentation/send_order.dart';
 import 'package:konofrontend/features/worker/presentation/widgets/order_line_list.dart';
+import 'package:konofrontend/features/worker/presentation/widgets/order_total.dart';
 import 'package:konofrontend/features/worker/presentation/widgets/table_badge.dart';
 import 'package:konofrontend/features/worker/presentation/widgets/table_number_dialog.dart';
 
@@ -96,23 +97,16 @@ class _CurrentOrderScreenState extends ConsumerState<CurrentOrderScreen> {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Row(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('Current order', style: Theme.of(context).textTheme.headlineSmall),
-                            const SizedBox(height: 4),
-                            Text(
-                              'Send drinks to the bar and food to the kitchen.',
-                              style: TextStyle(color: AppColors.textMuted),
-                            ),
-                          ],
-                        ),
+                      Text('Current order', style: Theme.of(context).textTheme.headlineSmall),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Send drinks to the bar and food to the kitchen.',
+                        style: TextStyle(color: AppColors.textMuted),
                       ),
-                      const SizedBox(width: 12),
+                      const SizedBox(height: 14),
                       TableBadge(number: draft.table?.number, onTap: _chooseTable),
                     ],
                   ),
@@ -125,6 +119,7 @@ class _CurrentOrderScreenState extends ConsumerState<CurrentOrderScreen> {
                     padding: EdgeInsets.fromLTRB(24, 6, 24, 24),
                   ),
                 ),
+                const OrderTotal(draftKey: currentOrderKey),
               ],
             ),
           ),

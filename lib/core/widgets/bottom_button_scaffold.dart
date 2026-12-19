@@ -15,7 +15,7 @@ class BottomButtonScaffold extends StatelessWidget {
 
   final Widget body;
   final String buttonLabel;
-  final VoidCallback onButtonPressed;
+  final VoidCallback? onButtonPressed;
   final IconData? buttonIcon;
   final bool showAppBar;
   final Color? backgroundColor;

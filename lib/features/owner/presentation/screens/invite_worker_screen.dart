@@ -113,7 +113,6 @@ class _InviteWorkerScreenState extends ConsumerState<InviteWorkerScreen> {
                   controller: _searchController,
                   onChanged: _onSearchChanged,
                   suffixIcon: const Icon(Icons.search, color: AppColors.primary),
-                  tinted: true,
                 ),
               ),
               Expanded(
@@ -133,7 +132,7 @@ class _InviteWorkerScreenState extends ConsumerState<InviteWorkerScreen> {
                           children: [
                             const Padding(
                               padding: EdgeInsets.only(left: 4),
-                              child: Text('RECENTLY FOUND', style: AppTextStyles.sectionLabel),
+                              child: Text('RESULTS', style: AppTextStyles.sectionLabel),
                             ),
                             Text(
                               '${_results.length} results',
@@ -226,7 +225,7 @@ class _WorkerResultCard extends StatelessWidget {
                 minimumSize: const Size(0, 36),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 shape: AppShapes.tile,
-                textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                textStyle: AppTextStyles.button.copyWith(fontSize: 13),
               ),
             ),
           ],
@@ -244,7 +243,7 @@ class _SearchInfoBox extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: const BoxDecoration(
-        color: AppColors.fieldFill,
+        color: AppColors.noteFill,
         borderRadius: BorderRadius.all(Radius.circular(16)),
       ),
       child: const Row(

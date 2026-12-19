@@ -6,6 +6,7 @@ import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/app_text_field.dart';
 import 'package:konofrontend/core/widgets/bottom_action_bar.dart';
 import 'package:konofrontend/core/widgets/gradient_app_bar.dart';
+import 'package:konofrontend/core/widgets/icon_tile.dart';
 import 'package:konofrontend/core/widgets/tile_icon_button.dart';
 import 'package:konofrontend/features/worker/data/menu_sync.dart';
 import 'package:konofrontend/features/worker/data/order_draft.dart';
@@ -130,7 +131,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(14)),
               ),
-              textStyle: const TextStyle(fontWeight: FontWeight.w700),
+              textStyle: AppTextStyles.button,
             ),
           ),
           const SizedBox(width: 14),
@@ -185,7 +186,6 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                     controller: _searchController,
                     onChanged: (value) => setState(() => _query = value.trim()),
                     suffixIcon: const Icon(Icons.search, color: AppColors.primary, size: 22),
-                    tinted: true,
                   ),
                 ),
               ),
@@ -285,10 +285,13 @@ class _MenuItemRow extends StatelessWidget {
       ),
       child: Row(
         children: [
-          TileIconButton(
-            icon: isSelected ? Icons.remove : Icons.image_outlined,
-            onPressed: isSelected ? onRemove : null,
-          ),
+          if (isSelected)
+            TileIconButton(icon: Icons.remove, onPressed: onRemove)
+          else
+            IconTile(
+              icon: item.isDrink ? Icons.local_bar_outlined : Icons.restaurant_outlined,
+              color: AppColors.iconMuted,
+            ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

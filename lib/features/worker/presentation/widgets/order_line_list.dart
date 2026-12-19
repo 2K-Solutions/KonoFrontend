@@ -76,7 +76,7 @@ class _OrderLineTile extends StatelessWidget {
     final isLast = line.quantity == 1;
 
     return Container(
-      padding: const EdgeInsets.all(8),
+      padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
       decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.all(Radius.circular(20)),
@@ -86,7 +86,6 @@ class _OrderLineTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              const SizedBox(width: 4),
               Icon(
                 line.isDrink ? Icons.local_bar_outlined : Icons.restaurant_outlined,
                 color: AppColors.iconMuted,
@@ -94,60 +93,91 @@ class _OrderLineTile extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Text.rich(
-                  TextSpan(
-                    text: line.name,
-                    children: [
-                      TextSpan(
-                        text: '  ${line.quantity}×',
-                        style: const TextStyle(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ],
+                child: Text(
+                  line.name,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textDark,
                   ),
-                  style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.textDark),
                 ),
               ),
+              const SizedBox(width: 12),
+              Text(
+                '${line.quantity}×',
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.primary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: _NoteButton(note: line.description, onPressed: onEditNote),
+              ),
+              const SizedBox(width: 8),
               TileIconButton(
                 icon: isLast ? Icons.delete_outline : Icons.remove,
                 onPressed: onRemove,
                 color: isLast ? AppColors.danger : null,
                 tooltip: isLast ? 'Remove' : 'One less',
               ),
-              IconButton(
-                onPressed: onEditNote,
-                icon: const Icon(Icons.edit_outlined),
-                color: AppColors.textMuted,
-                tooltip: 'Edit note',
-              ),
+              const SizedBox(width: 8),
               TileIconButton(icon: Icons.add, onPressed: onAdd, filled: true, tooltip: 'One more'),
             ],
           ),
-          if (line.description.isNotEmpty)
-            Container(
-              width: double.infinity,
-              margin: const EdgeInsets.only(left: 38, top: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: const BoxDecoration(
-                color: AppColors.fieldFill,
-                borderRadius: BorderRadius.all(Radius.circular(12)),
-              ),
-              child: Row(
-                children: [
-                  const Icon(Icons.edit_note, color: AppColors.primary, size: 16),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      line.description,
-                      style: const TextStyle(color: AppColors.noteText, fontSize: 13),
-                    ),
-                  ),
-                ],
-              ),
-            ),
         ],
+      ),
+    );
+  }
+}
+
+class _NoteButton extends StatelessWidget {
+  const _NoteButton({required this.note, required this.onPressed});
+
+  final String note;
+  final VoidCallback onPressed;
+
+  static const _radius = BorderRadius.all(Radius.circular(12));
+
+  @override
+  Widget build(BuildContext context) {
+    final hasNote = note.isNotEmpty;
+    final contentColor = hasNote ? AppColors.noteText : AppColors.iconMuted;
+
+    return Material(
+      color: hasNote ? AppColors.noteFill : AppColors.tileActive,
+      borderRadius: _radius,
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: _radius,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 40),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(
+              mainAxisAlignment: hasNote ? MainAxisAlignment.start : MainAxisAlignment.center,
+              children: [
+                Icon(
+                  hasNote ? Icons.edit_note : Icons.edit_outlined,
+                  color: hasNote ? AppColors.primary : AppColors.iconMuted,
+                  size: 16,
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    hasNote ? note : 'Add a note',
+                    style: TextStyle(color: contentColor, fontSize: 13),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

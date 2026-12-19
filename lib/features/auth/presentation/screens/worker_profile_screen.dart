@@ -19,7 +19,26 @@ class WorkerProfileScreen extends ConsumerStatefulWidget {
 }
 
 class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
+  final _fullNameController = TextEditingController();
+  final _usernameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _phoneController = TextEditingController();
   bool _isLeaving = false;
+
+  List<TextEditingController> get _fieldControllers =>
+      [_fullNameController, _usernameController, _emailController, _phoneController];
+
+  bool get _hasChanges => _fieldControllers.any((controller) => controller.text.trim().isNotEmpty);
+
+  @override
+  void dispose() {
+    for (final controller in _fieldControllers) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  void _onFieldChanged(String _) => setState(() {});
 
   Future<void> _logout() async {
     await logout(ref);
@@ -80,7 +99,7 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
     return BottomButtonScaffold(
       buttonLabel: 'Save changes',
       buttonIcon: Icons.save_outlined,
-      onButtonPressed: () {},
+      onButtonPressed: _hasChanges ? () {} : null,
       backgroundColor: AppColors.surface,
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
@@ -126,26 +145,35 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
               ],
             ),
             const SizedBox(height: 24),
-            const AppTextField(
+            AppTextField(
               label: 'Full name',
               hint: 'Marko Marković',
               maxLength: 50,
-              tinted: true,
+              controller: _fullNameController,
+              onChanged: _onFieldChanged,
             ),
-            const AppTextField(label: 'Username', hint: 'marko_m', maxLength: 25, tinted: true),
-            const AppTextField(
+            AppTextField(
+              label: 'Username',
+              hint: 'marko_m',
+              maxLength: 25,
+              controller: _usernameController,
+              onChanged: _onFieldChanged,
+            ),
+            AppTextField(
               label: 'E-mail',
               hint: 'marko.markovic@kono.rest',
               keyboardType: TextInputType.emailAddress,
               maxLength: 50,
-              tinted: true,
+              controller: _emailController,
+              onChanged: _onFieldChanged,
             ),
-            const AppTextField(
+            AppTextField(
               label: 'Phone number',
               hint: '+1 234 567 8900',
               keyboardType: TextInputType.phone,
               maxLength: 15,
-              tinted: true,
+              controller: _phoneController,
+              onChanged: _onFieldChanged,
             ),
             const SizedBox(height: 16),
             Padding(

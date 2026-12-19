@@ -13,7 +13,6 @@ class AppTextField extends StatefulWidget {
     this.maxLength,
     this.suffixIcon,
     this.onChanged,
-    this.tinted = false,
   });
 
   final String label;
@@ -25,7 +24,6 @@ class AppTextField extends StatefulWidget {
   final int? maxLength;
   final Widget? suffixIcon;
   final ValueChanged<String>? onChanged;
-  final bool tinted;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -34,13 +32,10 @@ class AppTextField extends StatefulWidget {
 class _AppTextFieldState extends State<AppTextField> {
   late bool _obscure = widget.obscureText;
 
-  static const _tintedRadius = BorderRadius.all(Radius.circular(18));
+  static const _radius = BorderRadius.all(Radius.circular(18));
 
   @override
   Widget build(BuildContext context) {
-    final labelStyle = widget.tinted
-        ? AppTextStyles.sectionLabel
-        : Theme.of(context).inputDecorationTheme.labelStyle;
     final field = TextFormField(
       controller: widget.controller,
       validator: widget.validator,
@@ -57,10 +52,10 @@ class _AppTextFieldState extends State<AppTextField> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.only(left: widget.tinted ? 4 : 0),
-            child: Text(widget.label.toUpperCase(), style: labelStyle),
+            padding: const EdgeInsets.only(left: 4),
+            child: Text(widget.label.toUpperCase(), style: AppTextStyles.sectionLabel),
           ),
-          SizedBox(height: widget.tinted ? 14 : 6),
+          const SizedBox(height: 14),
           field,
         ],
       ),
@@ -68,8 +63,15 @@ class _AppTextFieldState extends State<AppTextField> {
   }
 
   InputDecoration _decoration() {
-    final decoration = InputDecoration(
+    const border = OutlineInputBorder(
+      borderRadius: _radius,
+      borderSide: BorderSide(color: AppColors.fieldBorder, width: 1.5),
+    );
+    return InputDecoration(
       hintText: widget.hint,
+      hintStyle: const TextStyle(color: AppColors.fieldHint),
+      fillColor: Colors.white,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
       counterText: '',
       suffixIcon: widget.obscureText
           ? IconButton(
@@ -77,17 +79,6 @@ class _AppTextFieldState extends State<AppTextField> {
               onPressed: () => setState(() => _obscure = !_obscure),
             )
           : widget.suffixIcon,
-    );
-    if (!widget.tinted) return decoration;
-
-    const border = OutlineInputBorder(
-      borderRadius: _tintedRadius,
-      borderSide: BorderSide(color: AppColors.fieldBorder, width: 1.5),
-    );
-    return decoration.copyWith(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-      fillColor: AppColors.fieldFill,
-      hintStyle: const TextStyle(color: AppColors.fieldHint),
       border: border,
       enabledBorder: border,
       focusedBorder: border.copyWith(

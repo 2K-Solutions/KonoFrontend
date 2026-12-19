@@ -106,15 +106,13 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
                         controller: _firstNameController,
                         validator: (value) => Validators.required(value, 'First name'),
                         maxLength: 25,
-                        tinted: true,
                       ),
                       AppTextField(
-                        label: 'Second name',
-                        hint: 'Enter your second name',
+                        label: 'Last name',
+                        hint: 'Enter your last name',
                         controller: _secondNameController,
-                        validator: (value) => Validators.required(value, 'Second name'),
+                        validator: (value) => Validators.required(value, 'Last name'),
                         maxLength: 25,
-                        tinted: true,
                       ),
                       AppTextField(
                         label: 'Username',
@@ -122,7 +120,6 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
                         controller: _usernameController,
                         validator: (value) => Validators.required(value, 'Username'),
                         maxLength: 25,
-                        tinted: true,
                       ),
                       AppTextField(
                         label: 'E-mail',
@@ -131,7 +128,6 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
                         validator: Validators.email,
                         keyboardType: TextInputType.emailAddress,
                         maxLength: 50,
-                        tinted: true,
                       ),
                       AppTextField(
                         label: 'Phone number',
@@ -140,7 +136,6 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
                         validator: (value) => Validators.required(value, 'Phone number'),
                         keyboardType: TextInputType.phone,
                         maxLength: 15,
-                        tinted: true,
                       ),
                       AppTextField(
                         label: 'Password',
@@ -149,7 +144,6 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
                         validator: Validators.password,
                         obscureText: true,
                         maxLength: 32,
-                        tinted: true,
                       ),
                       AppTextField(
                         label: 'Repeat password',
@@ -158,7 +152,6 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
                         validator: Validators.matches(() => _passwordController.text, 'Password'),
                         obscureText: true,
                         maxLength: 32,
-                        tinted: true,
                       ),
                     ],
                   ),

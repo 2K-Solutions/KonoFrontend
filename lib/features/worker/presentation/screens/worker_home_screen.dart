@@ -76,7 +76,7 @@ class _WorkerHomeScreenState extends ConsumerState<WorkerHomeScreen> {
     return Scaffold(
       backgroundColor: AppColors.surface,
       appBar: GradientAppBar(
-        onBack: () => context.go(AppRoutes.roleSelection),
+        automaticallyImplyLeading: false,
         bottom: _isFindingOrder
             ? const PreferredSize(
                 preferredSize: Size.fromHeight(4),

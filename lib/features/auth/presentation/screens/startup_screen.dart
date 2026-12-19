@@ -58,8 +58,52 @@ class _StartupScreenState extends ConsumerState<StartupScreen> {
       child: Scaffold(
         body: DecoratedBox(
           decoration: BoxDecoration(gradient: AppGradients.panel),
-          child: Center(child: CircularProgressIndicator(color: Colors.white)),
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _Logo(),
+                SizedBox(height: 18),
+                Text(
+                  'KONO',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 28,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 6,
+                  ),
+                ),
+                SizedBox(height: 48),
+                SizedBox.square(
+                  dimension: 26,
+                  child: CircularProgressIndicator(color: Colors.white, strokeWidth: 3),
+                ),
+              ],
+            ),
+          ),
         ),
+      ),
+    );
+  }
+}
+
+class _Logo extends StatelessWidget {
+  const _Logo();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 88,
+      height: 88,
+      alignment: Alignment.center,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.all(Radius.circular(26)),
+        boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 18, offset: Offset(0, 6))],
+      ),
+      child: const Text(
+        'K',
+        style: TextStyle(color: AppColors.primary, fontSize: 52, fontWeight: FontWeight.w900),
       ),
     );
   }

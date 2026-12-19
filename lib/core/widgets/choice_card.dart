@@ -37,20 +37,8 @@ class ChoiceCard extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (filled)
-                  Icon(icon, color: Colors.white, size: 48)
-                else
-                  Container(
-                    width: 84,
-                    height: 84,
-                    decoration: const BoxDecoration(
-                      gradient: AppGradients.iconTile,
-                      borderRadius: BorderRadius.all(Radius.circular(26)),
-                      boxShadow: AppShadows.card,
-                    ),
-                    child: Icon(icon, color: AppColors.primary, size: 40),
-                  ),
-                SizedBox(height: filled ? 16 : 20),
+                Icon(icon, color: filled ? Colors.white : AppColors.primary, size: 48),
+                const SizedBox(height: 16),
                 Text(
                   title.toUpperCase(),
                   textAlign: TextAlign.center,

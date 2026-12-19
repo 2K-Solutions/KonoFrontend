@@ -84,7 +84,7 @@ class _TableNumberDialogState extends State<TableNumberDialog> {
               alignment: Alignment.centerLeft,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: const BoxDecoration(
-                color: AppColors.fieldFill,
+                color: AppColors.tileActive,
                 borderRadius: BorderRadius.all(Radius.circular(14)),
               ),
               child: Text(

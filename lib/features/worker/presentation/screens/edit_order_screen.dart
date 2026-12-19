@@ -11,6 +11,7 @@ import 'package:konofrontend/features/worker/data/order_repository.dart';
 import 'package:konofrontend/features/worker/data/order_service.dart';
 import 'package:konofrontend/features/worker/domain/order.dart';
 import 'package:konofrontend/features/worker/presentation/widgets/order_line_list.dart';
+import 'package:konofrontend/features/worker/presentation/widgets/order_total.dart';
 import 'package:konofrontend/features/worker/presentation/widgets/table_badge.dart';
 
 // Edits an order that was already sent. Changes stay local until the worker saves.
@@ -25,6 +26,7 @@ class EditOrderScreen extends ConsumerStatefulWidget {
 
 class _EditOrderScreenState extends ConsumerState<EditOrderScreen> {
   Order? _order;
+  List<OrderLine> _savedLines = const [];
   int? _tableNumber;
   String? _loadError;
   bool _isLoading = true;
@@ -66,6 +68,7 @@ class _EditOrderScreenState extends ConsumerState<EditOrderScreen> {
       ref.read(orderDraftProvider(widget.orderId).notifier).load(lines: lines);
       setState(() {
         _order = order;
+        _savedLines = lines;
         _tableNumber = tableNumber;
         _isLoading = false;
       });
@@ -138,79 +141,122 @@ class _EditOrderScreenState extends ConsumerState<EditOrderScreen> {
     }
   }
 
+  bool _hasUnsavedChanges(List<OrderLine> lines) {
+    if (_order == null || _isSaving) return false;
+    if (lines.length != _savedLines.length) return true;
+    for (var index = 0; index < lines.length; index++) {
+      final line = lines[index];
+      final saved = _savedLines[index];
+      if (line.menuItemId != saved.menuItemId ||
+          line.quantity != saved.quantity ||
+          line.description != saved.description) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  Future<void> _confirmDiscard() async {
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Discard changes?'),
+        content: const Text('Your changes to this order have not been saved.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Keep editing'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            style: TextButton.styleFrom(foregroundColor: AppColors.danger),
+            child: const Text('Discard'),
+          ),
+        ],
+      ),
+    );
+    if (discard == true && mounted) context.pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     // Keeps the draft alive while this screen (or the menu on top of it) is open.
-    ref.watch(orderDraftProvider(widget.orderId));
+    final draft = ref.watch(orderDraftProvider(widget.orderId));
     final canEdit = _order != null && !_isSaving;
 
-    return Scaffold(
-      backgroundColor: AppColors.surface,
-      appBar: GradientAppBar(
-        bottom: _isSaving
-            ? const PreferredSize(
-                preferredSize: Size.fromHeight(4),
-                child: LinearProgressIndicator(),
-              )
-            : null,
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.only(top: 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Edit order', style: Theme.of(context).textTheme.headlineSmall),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Changes are sent when you save.',
-                            style: TextStyle(color: AppColors.textMuted),
-                          ),
-                        ],
+    return PopScope(
+      canPop: !_hasUnsavedChanges(draft.lines),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmDiscard();
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.surface,
+        appBar: GradientAppBar(
+          bottom: _isSaving
+              ? const PreferredSize(
+                  preferredSize: Size.fromHeight(4),
+                  child: LinearProgressIndicator(),
+                )
+              : null,
+        ),
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Edit order', style: Theme.of(context).textTheme.headlineSmall),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Changes are sent when you save.',
+                        style: TextStyle(color: AppColors.textMuted),
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    if (_order != null) TableBadge(number: _tableNumber),
-                  ],
+                      if (_order != null) ...[
+                        const SizedBox(height: 14),
+                        TableBadge(number: _tableNumber),
+                      ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              Expanded(
-                child: AbsorbPointer(absorbing: _isSaving, child: _buildBody()),
-              ),
-            ],
+                const SizedBox(height: 16),
+                Expanded(
+                  child: AbsorbPointer(absorbing: _isSaving, child: _buildBody()),
+                ),
+                if (_order != null) OrderTotal(draftKey: widget.orderId),
+              ],
+            ),
           ),
         ),
-      ),
-      bottomNavigationBar: BottomActionBar(
-        style: BottomBarStyle.raised,
-        actions: [
-          BottomAction(icon: Icons.arrow_back, label: 'Back', onTap: () => context.pop()),
-          if (canEdit)
+        bottomNavigationBar: BottomActionBar(
+          style: BottomBarStyle.raised,
+          actions: [
             BottomAction(
-              icon: Icons.add,
-              label: 'Add',
-              onTap: () => context.push(
-                AppRoutes.workerMenuFor(AppRoutes.workerFood, orderId: widget.orderId),
+              icon: Icons.arrow_back,
+              label: 'Back',
+              onTap: () => Navigator.maybePop(context),
+            ),
+            if (canEdit)
+              BottomAction(
+                icon: Icons.add,
+                label: 'Add',
+                onTap: () => context.push(
+                  AppRoutes.workerMenuFor(AppRoutes.workerFood, orderId: widget.orderId),
+                ),
               ),
-            ),
-          if (canEdit)
-            BottomAction(
-              icon: Icons.check_circle_outline,
-              label: 'Save',
-              color: AppColors.success,
-              onTap: _save,
-            ),
-        ],
+            if (canEdit)
+              BottomAction(
+                icon: Icons.check_circle_outline,
+                label: 'Save',
+                color: AppColors.success,
+                onTap: _save,
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -240,7 +286,7 @@ class _EditOrderScreenState extends ConsumerState<EditOrderScreen> {
                   backgroundColor: AppColors.tileActiveShade,
                   foregroundColor: AppColors.primary,
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                  textStyle: const TextStyle(fontWeight: FontWeight.w700),
+                  textStyle: AppTextStyles.button,
                   shape: const RoundedRectangleBorder(
                     borderRadius: BorderRadius.all(Radius.circular(14)),
                   ),
