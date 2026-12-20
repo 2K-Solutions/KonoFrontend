@@ -7,6 +7,7 @@ import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/validators.dart';
 import 'package:konofrontend/core/widgets/app_text_field.dart';
 import 'package:konofrontend/core/widgets/bottom_button_scaffold.dart';
+import 'package:konofrontend/core/widgets/screen_header.dart';
 import 'package:konofrontend/features/auth/data/auth_repository.dart';
 
 class WorkerRegistrationScreen extends ConsumerStatefulWidget {
@@ -88,7 +89,7 @@ class _WorkerRegistrationScreenState extends ConsumerState<WorkerRegistrationScr
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Work with us!', style: Theme.of(context).textTheme.headlineSmall),
+            const ScreenHeader(title: 'Work with us!'),
             if (_errorMessage != null) ...[
               const SizedBox(height: 12),
               Text(_errorMessage!, style: const TextStyle(color: AppColors.error)),

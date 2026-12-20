@@ -6,6 +6,7 @@ import 'package:konofrontend/core/routes.dart';
 import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/bottom_action_bar.dart';
 import 'package:konofrontend/core/widgets/gradient_app_bar.dart';
+import 'package:konofrontend/core/widgets/screen_header.dart';
 import 'package:konofrontend/features/worker/data/order_draft.dart';
 import 'package:konofrontend/features/worker/data/order_repository.dart';
 import 'package:konofrontend/features/worker/data/order_service.dart';
@@ -208,13 +209,10 @@ class _EditOrderScreenState extends ConsumerState<EditOrderScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Edit order', style: Theme.of(context).textTheme.headlineSmall),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Changes are sent when you save.',
-                        style: TextStyle(color: AppColors.textMuted),
+                      const ScreenHeader(
+                        title: 'Edit order',
+                        subtitle: 'Changes are sent when you save.',
                       ),
                       if (_order != null) ...[
                         const SizedBox(height: 14),

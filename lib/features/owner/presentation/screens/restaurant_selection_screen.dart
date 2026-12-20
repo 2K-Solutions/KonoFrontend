@@ -5,6 +5,7 @@ import 'package:konofrontend/core/routes.dart';
 import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/gradient_app_bar.dart';
 import 'package:konofrontend/core/widgets/icon_tile.dart';
+import 'package:konofrontend/core/widgets/screen_header.dart';
 import 'package:konofrontend/features/owner/data/restaurant_repository.dart';
 import 'package:konofrontend/features/owner/domain/restaurant.dart';
 import 'package:konofrontend/features/owner/selected_restaurant_provider.dart';
@@ -18,7 +19,7 @@ class RestaurantSelectionScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppColors.surface,
-      appBar: const GradientAppBar(),
+      appBar: const GradientAppBar(automaticallyImplyLeading: false),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(top: 24),
@@ -27,19 +28,9 @@ class RestaurantSelectionScreen extends ConsumerWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Choose your restaurant',
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Select which restaurant you\'d like to manage.',
-                      style: TextStyle(color: AppColors.textMuted),
-                    ),
-                  ],
+                child: const ScreenHeader(
+                  title: 'Choose your restaurant',
+                  subtitle: 'Select which restaurant you\'d like to manage.',
                 ),
               ),
               const SizedBox(height: 34),

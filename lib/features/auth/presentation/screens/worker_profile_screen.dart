@@ -5,6 +5,7 @@ import 'package:konofrontend/core/network/token_storage.dart';
 import 'package:konofrontend/core/routes.dart';
 import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/app_text_field.dart';
+import 'package:konofrontend/core/widgets/bold_back_button.dart';
 import 'package:konofrontend/core/widgets/bottom_button_scaffold.dart';
 import 'package:konofrontend/core/widgets/icon_tile.dart';
 import 'package:konofrontend/features/auth/data/logout.dart';
@@ -25,8 +26,12 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
   final _phoneController = TextEditingController();
   bool _isLeaving = false;
 
-  List<TextEditingController> get _fieldControllers =>
-      [_fullNameController, _usernameController, _emailController, _phoneController];
+  List<TextEditingController> get _fieldControllers => [
+    _fullNameController,
+    _usernameController,
+    _emailController,
+    _phoneController,
+  ];
 
   bool get _hasChanges => _fieldControllers.any((controller) => controller.text.trim().isNotEmpty);
 
@@ -100,141 +105,157 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
       buttonLabel: 'Save changes',
       buttonIcon: Icons.save_outlined,
       onButtonPressed: _hasChanges ? () {} : null,
+      showAppBar: false,
       backgroundColor: AppColors.surface,
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (Navigator.canPop(context))
             Padding(
-              padding: const EdgeInsets.only(left: 4),
-              child: Text('PROFILE', style: AppTextStyles.sectionLabel),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Container(
-                  width: 64,
-                  height: 64,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    gradient: AppGradients.action,
-                    borderRadius: BorderRadius.all(Radius.circular(20)),
-                  ),
-                  child: const Icon(Icons.person, color: Colors.white, size: 32),
-                ),
-                const SizedBox(width: 16),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Marko Marković',
-                      style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
-                    ),
-                    Text('Waiter #124', style: TextStyle(color: AppColors.textMuted)),
-                    const SizedBox(height: 4),
-                    GestureDetector(
-                      onTap: () {},
-                      child: const Text(
-                        'Change photo',
-                        style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            AppTextField(
-              label: 'Full name',
-              hint: 'Marko Marković',
-              maxLength: 50,
-              controller: _fullNameController,
-              onChanged: _onFieldChanged,
-            ),
-            AppTextField(
-              label: 'Username',
-              hint: 'marko_m',
-              maxLength: 25,
-              controller: _usernameController,
-              onChanged: _onFieldChanged,
-            ),
-            AppTextField(
-              label: 'E-mail',
-              hint: 'marko.markovic@kono.rest',
-              keyboardType: TextInputType.emailAddress,
-              maxLength: 50,
-              controller: _emailController,
-              onChanged: _onFieldChanged,
-            ),
-            AppTextField(
-              label: 'Phone number',
-              hint: '+1 234 567 8900',
-              keyboardType: TextInputType.phone,
-              maxLength: 15,
-              controller: _phoneController,
-              onChanged: _onFieldChanged,
-            ),
-            const SizedBox(height: 16),
-            Padding(
-              padding: const EdgeInsets.only(left: 4),
-              child: Text('SETTINGS', style: AppTextStyles.sectionLabel),
-            ),
-            const SizedBox(height: 12),
-            Container(
-              clipBehavior: Clip.antiAlias,
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.all(Radius.circular(20)),
-                boxShadow: AppShadows.row,
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              child: BoldBackButton(
+                color: AppColors.primary,
+                onPressed: () => Navigator.maybePop(context),
               ),
+            ),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SwitchListTile(
-                    value: false,
-                    onChanged: (_) {},
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-                    activeThumbColor: AppColors.primary,
-                    inactiveThumbColor: AppColors.iconMuted,
-                    inactiveTrackColor: AppColors.tileActiveShade,
-                    trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
-                    secondary: const IconTile(icon: Icons.dark_mode_outlined),
-                    title: const Text('Dark mode'),
-                  ),
-                  const Divider(height: 1, color: AppColors.tileShade),
-                  ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-                    leading: const IconTile(icon: Icons.language),
-                    title: const Text('Language'),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Text(
-                          'English',
-                          style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600),
+                  Row(
+                    children: [
+                      Container(
+                        width: 64,
+                        height: 64,
+                        alignment: Alignment.center,
+                        decoration: const BoxDecoration(
+                          color: AppColors.avatarFill,
+                          borderRadius: BorderRadius.all(Radius.circular(20)),
                         ),
-                        const Icon(Icons.chevron_right, color: AppColors.primary),
+                        child: const Icon(Icons.person, color: AppColors.iconMuted, size: 32),
+                      ),
+                      const SizedBox(width: 16),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Marko Marković',
+                            style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+                          ),
+                          Text('Waiter #124', style: TextStyle(color: AppColors.textMuted)),
+                          const SizedBox(height: 4),
+                          GestureDetector(
+                            onTap: () {},
+                            child: const Text(
+                              'Change photo',
+                              style: TextStyle(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  AppTextField(
+                    label: 'Full name',
+                    hint: 'Marko Marković',
+                    maxLength: 50,
+                    controller: _fullNameController,
+                    onChanged: _onFieldChanged,
+                  ),
+                  AppTextField(
+                    label: 'Username',
+                    hint: 'marko_m',
+                    maxLength: 25,
+                    controller: _usernameController,
+                    onChanged: _onFieldChanged,
+                  ),
+                  AppTextField(
+                    label: 'E-mail',
+                    hint: 'marko.markovic@kono.rest',
+                    keyboardType: TextInputType.emailAddress,
+                    maxLength: 50,
+                    controller: _emailController,
+                    onChanged: _onFieldChanged,
+                  ),
+                  AppTextField(
+                    label: 'Phone number',
+                    hint: '+1 234 567 8900',
+                    keyboardType: TextInputType.phone,
+                    maxLength: 15,
+                    controller: _phoneController,
+                    onChanged: _onFieldChanged,
+                  ),
+                  const SizedBox(height: 8),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 4),
+                    child: Text('SETTINGS', style: AppTextStyles.sectionLabel),
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    clipBehavior: Clip.antiAlias,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.all(Radius.circular(20)),
+                      boxShadow: AppShadows.row,
+                    ),
+                    child: Column(
+                      children: [
+                        SwitchListTile(
+                          value: false,
+                          onChanged: (_) {},
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                          activeThumbColor: AppColors.primary,
+                          inactiveThumbColor: AppColors.iconMuted,
+                          inactiveTrackColor: AppColors.tileActiveShade,
+                          trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+                          secondary: const IconTile(icon: Icons.dark_mode_outlined),
+                          title: const Text('Dark mode'),
+                        ),
+                        const Divider(height: 1, color: AppColors.tileShade),
+                        ListTile(
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                          leading: const IconTile(icon: Icons.language),
+                          title: const Text('Language'),
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Text(
+                                'English',
+                                style: TextStyle(
+                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const Icon(Icons.chevron_right, color: AppColors.primary),
+                            ],
+                          ),
+                          onTap: () {},
+                        ),
                       ],
                     ),
-                    onTap: () {},
                   ),
+                  const SizedBox(height: 24),
+                  _ActionCard(icon: Icons.logout, label: 'Log out', onTap: _logout),
+                  if (isWorker) ...[
+                    const SizedBox(height: 12),
+                    _ActionCard(
+                      icon: Icons.exit_to_app,
+                      label: 'Leave restaurant',
+                      isBusy: _isLeaving,
+                      onTap: _isLeaving ? null : _leaveRestaurant,
+                    ),
+                  ],
                 ],
               ),
             ),
-            const SizedBox(height: 24),
-            _ActionCard(icon: Icons.logout, label: 'Log out', onTap: _logout),
-            if (isWorker) ...[
-              const SizedBox(height: 12),
-              _ActionCard(
-                icon: Icons.exit_to_app,
-                label: 'Leave restaurant',
-                color: AppColors.danger,
-                isBusy: _isLeaving,
-                onTap: _isLeaving ? null : _leaveRestaurant,
-              ),
-            ],
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -245,14 +266,12 @@ class _ActionCard extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
-    this.color = AppColors.primary,
     this.isBusy = false,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback? onTap;
-  final Color color;
   final bool isBusy;
 
   static const _radius = BorderRadius.all(Radius.circular(20));
@@ -282,12 +301,12 @@ class _ActionCard extends StatelessWidget {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         ),
                       )
-                    : IconTile(icon: icon, color: color),
+                    : IconTile(icon: icon),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Text(
                     label,
-                    style: TextStyle(color: color, fontWeight: FontWeight.w700),
+                    style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700),
                   ),
                 ),
               ],

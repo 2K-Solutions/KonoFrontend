@@ -15,24 +15,16 @@ class PrimaryButton extends StatelessWidget {
       disabledBackgroundColor: Colors.transparent,
       shadowColor: Colors.transparent,
       foregroundColor: Colors.white,
-      disabledForegroundColor: Colors.white70,
+      disabledForegroundColor: Colors.white,
     );
     final text = Text(label.toUpperCase());
     final icon = this.icon;
 
-    return Opacity(
-      opacity: onPressed == null ? 0.5 : 1,
-      child: DecoratedBox(
-        decoration: const BoxDecoration(gradient: AppGradients.header),
-        child: icon == null
-            ? ElevatedButton(onPressed: onPressed, style: style, child: text)
-            : ElevatedButton.icon(
-                onPressed: onPressed,
-                style: style,
-                icon: Icon(icon),
-                label: text,
-              ),
-      ),
+    return DecoratedBox(
+      decoration: const BoxDecoration(gradient: AppGradients.header),
+      child: icon == null
+          ? ElevatedButton(onPressed: onPressed, style: style, child: text)
+          : ElevatedButton.icon(onPressed: onPressed, style: style, icon: Icon(icon), label: text),
     );
   }
 }

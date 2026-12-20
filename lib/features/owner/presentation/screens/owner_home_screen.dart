@@ -5,9 +5,9 @@ import 'package:konofrontend/core/network/token_storage.dart';
 import 'package:konofrontend/core/routes.dart';
 import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/gradient_app_bar.dart';
-import 'package:konofrontend/core/widgets/gradient_icon_button.dart';
 import 'package:konofrontend/core/widgets/icon_tile.dart';
 import 'package:konofrontend/core/widgets/raised_menu_card.dart';
+import 'package:konofrontend/core/widgets/screen_header.dart';
 import 'package:konofrontend/features/auth/data/logout.dart';
 import 'package:konofrontend/features/owner/data/restaurant_repository.dart';
 import 'package:konofrontend/features/owner/selected_restaurant_provider.dart';
@@ -35,40 +35,47 @@ class OwnerHomeScreen extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('You are in charge', style: Theme.of(context).textTheme.headlineSmall),
-              const SizedBox(height: 4),
-              Text('Manage your restaurant.', style: TextStyle(color: AppColors.textMuted)),
+              const ScreenHeader(title: 'You are in charge', subtitle: 'Manage your restaurant.'),
               const SizedBox(height: 24),
               Expanded(
                 child: RaisedMenuCard(
                   icon: Icons.payments_outlined,
                   label: 'Revenue',
+                  compact: true,
                   onTap: () {},
                 ),
               ),
               const SizedBox(height: 16),
               Expanded(
-                child: RaisedMenuCard(icon: Icons.bar_chart, label: 'Statistics', onTap: () {}),
+                child: RaisedMenuCard(
+                  icon: Icons.bar_chart,
+                  label: 'Statistics',
+                  compact: true,
+                  onTap: () {},
+                ),
               ),
               const SizedBox(height: 16),
               Expanded(
                 child: RaisedMenuCard(
                   icon: Icons.groups_outlined,
                   label: 'Staff list',
+                  compact: true,
                   onTap: () {},
                 ),
               ),
-              const SizedBox(height: 72),
+              const SizedBox(height: 16),
+              Expanded(
+                child: RaisedMenuCard(
+                  icon: Icons.person_add_alt_1,
+                  label: 'Add workers',
+                  compact: true,
+                  onTap: () => context.push(AppRoutes.ownerInviteWorker),
+                ),
+              ),
             ],
           ),
         ),
-      ),
-      floatingActionButton: GradientIconButton(
-        icon: Icons.person_add_alt_1,
-        tooltip: 'Invite a worker',
-        onPressed: () => context.push(AppRoutes.ownerInviteWorker),
       ),
     );
   }
@@ -153,8 +160,8 @@ class _OwnerDrawer extends ConsumerWidget {
               ),
             const Spacer(),
             ListTile(
-              leading: const IconTile(icon: Icons.logout, color: AppColors.danger),
-              title: Text('Log out', style: _itemStyle.copyWith(color: AppColors.danger)),
+              leading: const IconTile(icon: Icons.logout),
+              title: Text('Log out', style: _itemStyle.copyWith(color: AppColors.primary)),
               onTap: () => _logout(context, ref),
             ),
           ],

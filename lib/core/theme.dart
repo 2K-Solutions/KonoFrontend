@@ -25,8 +25,10 @@ class AppColors {
   static const fieldHint = Color(0xFFA59CA0);
   static const iconMuted = Color(0xFFA59CA0);
   static const noteText = Color(0xFF7A5966);
+  static const avatarFill = Color(0xFFEEEBEC);
+  static const infoFill = Color(0xFFE8F1FD);
+  static const info = Color(0xFF2563EB);
   static const headerButton = Color(0x29FFFFFF);
-  static const selectedBorder = Color(0x73971746);
 }
 
 class AppGradients {
@@ -72,10 +74,6 @@ class AppShadows {
   static const card = [BoxShadow(color: Color(0x0F000000), blurRadius: 8, offset: Offset(0, 3))];
 
   static const row = [BoxShadow(color: Color(0x0D000000), blurRadius: 6, offset: Offset(0, 2))];
-
-  static const selectedRow = [
-    BoxShadow(color: Color(0x1A971746), blurRadius: 8, offset: Offset(0, 3)),
-  ];
 }
 
 class AppTextStyles {

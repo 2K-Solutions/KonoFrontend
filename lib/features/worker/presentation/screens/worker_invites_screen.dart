@@ -6,6 +6,7 @@ import 'package:konofrontend/core/routes.dart';
 import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/bottom_button_scaffold.dart';
 import 'package:konofrontend/core/widgets/gradient_icon_button.dart';
+import 'package:konofrontend/core/widgets/screen_header.dart';
 import 'package:konofrontend/features/notifications/push_notifications.dart';
 import 'package:konofrontend/features/worker/data/invite_repository.dart';
 import 'package:konofrontend/features/worker/data/menu_sync.dart';
@@ -174,13 +175,10 @@ class _InviteList extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('You\'ve been invited!', style: Theme.of(context).textTheme.headlineSmall),
-                const SizedBox(height: 4),
-                Text(
-                  'Accept an invite to join the restaurant\'s crew.',
-                  style: TextStyle(color: AppColors.textMuted),
+                const ScreenHeader(
+                  title: 'You\'ve been invited!',
+                  subtitle: 'Accept an invite to join the restaurant\'s crew.',
                 ),
                 if (errorMessage != null) ...[
                   const SizedBox(height: 12),

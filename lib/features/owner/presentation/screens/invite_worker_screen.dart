@@ -243,13 +243,13 @@ class _SearchInfoBox extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: const BoxDecoration(
-        color: AppColors.noteFill,
+        color: AppColors.infoFill,
         borderRadius: BorderRadius.all(Radius.circular(16)),
       ),
       child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline, color: AppColors.primary, size: 20),
+          Icon(Icons.info_outline, color: AppColors.info, size: 20),
           SizedBox(width: 10),
           Expanded(
             child: Text(

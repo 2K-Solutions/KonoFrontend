@@ -7,6 +7,7 @@ import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/bottom_action_bar.dart';
 import 'package:konofrontend/core/widgets/gradient_app_bar.dart';
 import 'package:konofrontend/core/widgets/raised_menu_card.dart';
+import 'package:konofrontend/core/widgets/screen_header.dart';
 import 'package:konofrontend/features/notifications/push_notifications.dart';
 import 'package:konofrontend/features/worker/data/menu_sync.dart';
 import 'package:konofrontend/features/worker/data/order_service.dart';
@@ -90,9 +91,7 @@ class _WorkerHomeScreenState extends ConsumerState<WorkerHomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Take an order', style: Theme.of(context).textTheme.headlineSmall),
-              const SizedBox(height: 4),
-              Text('Choose a category to start.', style: TextStyle(color: AppColors.textMuted)),
+              const ScreenHeader(title: 'Take an order', subtitle: 'Choose a category to start.'),
               const SizedBox(height: 24),
               Expanded(
                 child: RaisedMenuCard(

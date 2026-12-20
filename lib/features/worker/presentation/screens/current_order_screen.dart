@@ -6,6 +6,7 @@ import 'package:konofrontend/core/theme.dart';
 import 'package:konofrontend/core/widgets/bottom_action_bar.dart';
 import 'package:konofrontend/core/widgets/gradient_app_bar.dart';
 import 'package:konofrontend/core/widgets/header_icon_button.dart';
+import 'package:konofrontend/core/widgets/screen_header.dart';
 import 'package:konofrontend/features/worker/data/order_draft.dart';
 import 'package:konofrontend/features/worker/presentation/send_order.dart';
 import 'package:konofrontend/features/worker/presentation/widgets/order_line_list.dart';
@@ -98,13 +99,10 @@ class _CurrentOrderScreenState extends ConsumerState<CurrentOrderScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Current order', style: Theme.of(context).textTheme.headlineSmall),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Send drinks to the bar and food to the kitchen.',
-                        style: TextStyle(color: AppColors.textMuted),
+                      const ScreenHeader(
+                        title: 'Current order',
+                        subtitle: 'Send drinks to the bar and food to the kitchen.',
                       ),
                       const SizedBox(height: 14),
                       TableBadge(number: draft.table?.number, onTap: _chooseTable),

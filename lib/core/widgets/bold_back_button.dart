@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 
 class BoldBackButton extends StatelessWidget {
-  const BoldBackButton({super.key, required this.onPressed});
+  const BoldBackButton({super.key, required this.onPressed, this.color});
 
   final VoidCallback onPressed;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: onPressed,
       tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-      icon: const BoldBackArrow(),
+      icon: BoldBackArrow(color: color),
     );
   }
 }
